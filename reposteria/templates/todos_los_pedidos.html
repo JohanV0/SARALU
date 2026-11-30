@@ -36,7 +36,7 @@
     {# ============ BUSCADOR ============ #}
     <form method="get" class="mb-6">
       <div class="flex flex-col sm:flex-row gap-3">
-        <input type="text" name="buscar" value="{{ busqueda|default:'' }}" placeholder="Buscar por cliente, teléfono, dirección o producto..." class="flex-1 rounded-full bg-white px-5 py-3 text-sm text-chocolate shadow-soft border border-chocolate/10 focus:outline-none focus:ring-2 focus:ring-chocolate/40 placeholder:text-cafe/60">
+        <input type="text" name="buscar" value="{{ busqueda|default:'' }}" placeholder="Buscar por cliente, teléfono, dirección, producto o fecha (A/M/D)" class="flex-1 rounded-full bg-white px-5 py-3 text-sm text-chocolate shadow-soft border border-chocolate/10 focus:outline-none focus:ring-2 focus:ring-chocolate/40 placeholder:text-cafe/60">
         <button type="submit" class="inline-flex items-center justify-center gap-2 rounded-full bg-chocolate px-6 py-3 text-sm font-bold text-mantequilla shadow-soft hover:bg-chocolate/90 transition-all">
           <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
           Buscar
@@ -77,7 +77,7 @@
                 </span>
               </div>
               <h3 class="font-bold text-chocolate text-base truncate">{{ pedido.nombre_contacto }}</h3>
-              <p class="text-xs text-cafe mt-1.5">{{ pedido.creado|date:"d/m/Y · H:i" }}</p>
+              <p class="text-xs text-cafe mt-1.5">{{ pedido.creado|date:"Y/m/d · H:i" }}</p>
               
               <div class="mt-4 pt-4 border-t border-chocolate/10">
                 <p class="text-sm text-cafe flex items-center justify-between">
@@ -111,7 +111,7 @@
                   </span>
                   <div>
                     <h3 class="font-display font-bold text-chocolate text-lg">{{ pedido.nombre_contacto }}</h3>
-                    <p class="text-xs text-cafe">{{ pedido.creado|date:"d/m/Y · H:i" }}</p>
+                    <p class="text-xs text-cafe">{{ pedido.creado|date:"Y/m/d · H:i" }}</p>
                   </div>
                 </div>
                 <button onclick="cerrarModal('modal-{{ pedido.id }}')" class="h-10 w-10 flex items-center justify-center rounded-full bg-crema text-chocolate hover:bg-rosaClaro transition-colors">

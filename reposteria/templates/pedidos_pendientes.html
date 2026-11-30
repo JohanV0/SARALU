@@ -64,7 +64,7 @@
                 </span>
               </div>
               <h3 class="font-bold text-chocolate text-base truncate">{{ pedido.nombre_contacto }}</h3>
-              <p class="text-xs text-cafe mt-1.5">{{ pedido.creado|date:"d/m/Y H:i" }}</p>
+              <p class="text-xs text-cafe mt-1.5">{{ pedido.creado|date:"Y/m/d H:i" }}</p>
               
               <div class="mt-4 pt-4 border-t border-chocolate/10">
                 <p class="text-sm text-cafe flex items-center justify-between">
@@ -98,7 +98,7 @@
                   </span>
                   <div>
                     <h3 class="font-display font-bold text-chocolate text-lg">{{ pedido.nombre_contacto }}</h3>
-                    <p class="text-xs text-cafe">{{ pedido.creado|date:"d/m/Y · H:i" }}</p>
+                    <p class="text-xs text-cafe">{{ pedido.creado|date:"Y/m/d · H:i" }}</p>
                   </div>
                 </div>
                 <button onclick="cerrarModal('modal-{{ pedido.id }}')" class="h-10 w-10 flex items-center justify-center rounded-full bg-crema text-chocolate hover:bg-rosaClaro transition-colors">

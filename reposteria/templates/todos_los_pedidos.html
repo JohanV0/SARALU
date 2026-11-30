@@ -1,305 +1,352 @@
 {% extends "layout/base.html" %}
 {% load static %}
 {% load moneda %}
-{% block title %}SARALU — Pedidos en curso{% endblock %}
+{% block title %}SARALU — Gestión de pedidos{% endblock %}
 
 {% block content %}
-<section id="todos-pedidos" class="relative py-20 lg:py-24 3xl:py-32 mx-4 lg:mx-8 my-8 rounded-[2rem] lg:rounded-[3rem] overflow-hidden">
-  <div class="absolute inset-0 bg-mantequilla/35 rounded-[2rem] lg:rounded-[3rem]"></div>
+<section id="todos-pedidos" class="relative py-10 lg:py-16 mx-2 lg:mx-8 my-4 lg:my-8 rounded-[1.5rem] lg:rounded-[3rem] overflow-hidden">
+  <div class="absolute inset-0 bg-mantequilla/35 rounded-[1.5rem] lg:rounded-[3rem]"></div>
   <span class="absolute top-10 left-10 text-rosa text-3xl animate-pulse z-10">✦</span>
   <span class="absolute bottom-20 right-10 text-chocolate/40 text-2xl animate-bounce z-10">✦</span>
 
-  <div class="relative mx-auto w-full max-w-[1500px] px-6 lg:px-10 2xl:px-14 3xl:px-20">
+  <div class="relative mx-auto w-full max-w-[1600px] px-4 lg:px-8">
 
     {# ============ ENCABEZADO ============ #}
-    <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-10 lg:mb-14">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 lg:mb-12">
       <div>
         <span class="inline-flex items-center gap-2 text-[10px] lg:text-xs font-bold uppercase tracking-widest2 text-cafe">
           <span class="h-2 w-2 rounded-full bg-rosa"></span>
           Panel de administración
         </span>
-        <h1 class="font-display mt-3 text-4xl md:text-5xl lg:text-6xl font-semibold tracking-tight text-chocolate">
-          Pedidos en curso
+        <h1 class="font-display mt-2 text-3xl md:text-4xl lg:text-5xl font-semibold tracking-tight text-chocolate">
+          Gestión de pedidos
         </h1>
-        <p class="mt-3 max-w-2xl text-sm lg:text-base text-cafe">
-          Pedidos aceptados y listos para preparar. Márcalos como entregados al despachar.
+        <p class="mt-2 max-w-2xl text-sm lg:text-base text-cafe">
+          Haz clic en cualquier pedido para ver los detalles y cambiar su estado.
         </p>
       </div>
-      <div class="self-start lg:self-auto inline-flex items-center gap-2.5 rounded-full bg-chocolate px-5 py-2.5 text-sm lg:text-base font-bold text-mantequilla shadow-soft">
+      <div class="self-start md:self-auto inline-flex items-center gap-2 rounded-full bg-chocolate px-4 py-2 text-sm font-bold text-mantequilla shadow-soft">
         <span class="grid h-6 w-6 place-items-center rounded-full bg-mantequilla text-chocolate text-xs font-display font-bold">
           {{ page_obj.paginator.count|default:0 }}
         </span>
-        <span>en curso</span>
+        <span>pedido{{ page_obj.paginator.count|pluralize:"s" }}</span>
       </div>
     </div>
 
     {# ============ BUSCADOR ============ #}
-    <form method="get" class="mb-8 lg:mb-10">
+    <form method="get" class="mb-6">
       <div class="flex flex-col sm:flex-row gap-3">
-        <input
-          type="text"
-          name="buscar"
-          value="{{ busqueda|default:'' }}"
-          placeholder="Buscar por cliente, fecha o producto vendido..."
-          aria-label="Buscar pedidos"
-          class="flex-1 rounded-full bg-white px-5 py-3 text-sm lg:text-base text-chocolate shadow-soft border border-chocolate/10 focus:outline-none focus:ring-2 focus:ring-chocolate/40 placeholder:text-cafe/60"
-        >
-        <button
-          type="submit"
-          class="inline-flex items-center justify-center gap-2 rounded-full bg-chocolate px-6 py-3 text-sm lg:text-base font-bold text-mantequilla shadow-soft hover:bg-chocolate/90 hover:-translate-y-0.5 transition-all"
-        >
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="11" cy="11" r="7"/>
-            <path d="M21 21l-4.3-4.3"/>
-          </svg>
+        <input type="text" name="buscar" value="{{ busqueda|default:'' }}" placeholder="Buscar por cliente, teléfono, dirección o producto..." class="flex-1 rounded-full bg-white px-5 py-3 text-sm text-chocolate shadow-soft border border-chocolate/10 focus:outline-none focus:ring-2 focus:ring-chocolate/40 placeholder:text-cafe/60">
+        <button type="submit" class="inline-flex items-center justify-center gap-2 rounded-full bg-chocolate px-6 py-3 text-sm font-bold text-mantequilla shadow-soft hover:bg-chocolate/90 transition-all">
+          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
           Buscar
         </button>
         {% if busqueda %}
-          <a href="{% url 'todos_los_pedidos' %}"
-             class="inline-flex items-center justify-center gap-2 rounded-full bg-crema px-5 py-3 text-sm lg:text-base font-semibold text-chocolate ring-1 ring-chocolate/15 hover:bg-mantequilla transition-all">
-            Limpiar
-          </a>
+          <a href="{% url 'todos_los_pedidos' %}" class="inline-flex items-center justify-center gap-2 rounded-full bg-crema px-5 py-3 text-sm font-semibold text-chocolate ring-1 ring-chocolate/15 hover:bg-mantequilla transition-all">Limpiar</a>
         {% endif %}
       </div>
     </form>
 
-    {# ============ LISTADO DE PEDIDOS ============ #}
-    {% if page_obj %}
-      <div class="flex flex-col gap-6 lg:gap-8">
-        {% for pedido in page_obj %}
-          <article class="overflow-hidden rounded-[1.7rem] lg:rounded-[2.5rem] bg-crema p-4 md:p-5 shadow-soft hover:shadow-lift transition-all">
+    {# ============ FILTROS POR ESTADO ============ #}
+    <div class="flex items-center gap-2 lg:gap-3 mb-8 lg:mb-10 overflow-x-auto pb-2 scrollbar-hide">
+      <a href="?{% if busqueda %}buscar={{ busqueda }}{% endif %}" class="whitespace-nowrap rounded-full px-5 py-2.5 text-[10px] lg:text-xs font-bold uppercase tracking-widest2 transition-all duration-300 {% if not estado %}bg-chocolate text-mantequilla shadow-soft{% else %}bg-white text-chocolate hover:bg-rosaClaro ring-1 ring-chocolate/10{% endif %}">Todos</a>
+      {% for val, label in estados %}
+        <a href="?estado={{ val }}{% if busqueda %}&buscar={{ busqueda }}{% endif %}" class="whitespace-nowrap rounded-full px-5 py-2.5 text-[10px] lg:text-xs font-bold uppercase tracking-widest2 transition-all duration-300 {% if estado == val %}bg-chocolate text-mantequilla shadow-soft{% else %}bg-white text-chocolate hover:bg-rosaClaro ring-1 ring-chocolate/10{% endif %}">{{ label }}</a>
+      {% endfor %}
+    </div>
 
-            {# ---------- CABECERA DEL PEDIDO ---------- #}
-            <header class="rounded-[1.35rem] bg-white px-4 py-3 lg:px-6 lg:py-4 flex flex-wrap items-center justify-between gap-4 border border-chocolate/10">
-              <div class="flex items-center gap-4">
-                <span class="grid h-12 w-12 lg:h-14 lg:w-14 place-items-center rounded-[1rem] bg-chocolate text-mantequilla font-display font-bold text-base lg:text-lg">
+    {# ============ LISTADO EN GRID ============ #}
+    {% if page_obj %}
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 lg:gap-6">
+        {% for pedido in page_obj %}
+          
+          <!-- TARJETA -->
+          <article onclick="abrirModal('modal-{{ pedido.id }}')" class="cursor-pointer group bg-white rounded-2xl p-5 lg:p-6 shadow-soft hover:shadow-lift hover:-translate-y-1 transition-all border border-chocolate/5 flex flex-col justify-between h-full">
+            <div>
+              <div class="flex justify-between items-start mb-4">
+                <span class="grid h-10 w-10 place-items-center rounded-xl bg-chocolate text-mantequilla font-display font-bold text-sm">
                   #{{ pedido.id }}
                 </span>
-                <div>
-                  <p class="font-display text-lg lg:text-xl font-bold text-chocolate">{{ pedido.nombre_contacto }}</p>
-                  <p class="text-xs lg:text-sm text-cafe flex items-center gap-1.5 mt-0.5">
-                    <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                      <circle cx="12" cy="12" r="10"/>
-                      <path d="M12 6v6l4 2"/>
-                    </svg>
-                    {{ pedido.creado|date:"d/m/Y · H:i" }}
-                  </p>
-                </div>
-              </div>
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="inline-flex items-center gap-1.5 rounded-full bg-mantequilla px-4 py-1.5 text-[11px] font-bold uppercase tracking-widest2 text-chocolate shadow-sm">
-                  <span class="h-2 w-2 rounded-full bg-chocolate animate-pulse"></span>
+                <span class="inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest2 
+                  {% if pedido.estado == 'pendiente' %}bg-rosaClaro text-rosa
+                  {% elif pedido.estado == 'confirmado' %}bg-mantequilla text-chocolate
+                  {% elif pedido.estado == 'preparacion' %}bg-azul/20 text-azul
+                  {% elif pedido.estado == 'entregado' %}bg-green-100 text-green-700
+                  {% else %}bg-gray-200 text-gray-600{% endif %}">
                   {{ pedido.get_estado_display }}
                 </span>
-                <span class="inline-flex items-center gap-1.5 rounded-full bg-crema px-4 py-1.5 text-[11px] font-bold uppercase tracking-widest2 text-chocolate ring-1 ring-chocolate/15">
-                  {{ pedido.get_domicilio_display }}
-                </span>
               </div>
-            </header>
-
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 mt-4">
-
-              {# ---------- COLUMNA IZQUIERDA: PRODUCTOS ---------- #}
-              <div class="lg:col-span-7 flex flex-col">
-                <h2 class="text-[11px] lg:text-xs font-bold uppercase tracking-widest2 text-cafe mb-3 flex items-center gap-2 px-1">
-                  <span class="h-2 w-2 rounded-full bg-mantequilla"></span>
-                  Productos solicitados
-                </h2>
-                <div class="flex-1 flex flex-col gap-3">
-                  {% for detalle in pedido.detalles.all %}
-                    <div class="flex items-center gap-4 rounded-[1.35rem] bg-white p-3 lg:p-4 shadow-soft border border-chocolate/5">
-                      <div class="relative h-20 w-20 lg:h-24 lg:w-24 shrink-0 overflow-hidden rounded-[1rem] bg-rosaClaro flex items-center justify-center">
-                        {% if detalle.producto.imagen %}
-                          <img src="{{ detalle.producto.imagen.url }}" alt="{{ detalle.producto.nombre }}" class="h-full w-full object-cover">
-                        {% else %}
-                          <img src="{{ detalle.producto.imagen_principal }}" alt="{{ detalle.producto.nombre }}" class="h-full w-full object-cover">
-                        {% endif %}
-                      </div>
-                      <div class="flex-1 min-w-0 flex flex-col justify-center h-full">
-                        <p class="font-display font-bold text-chocolate text-base lg:text-lg truncate">{{ detalle.producto.nombre }}</p>
-                        <p class="text-xs lg:text-sm text-cafe mt-1">
-                          {{ detalle.producto.porciones }} porción{{ detalle.producto.porciones|pluralize:"es" }}
-                          <span class="mx-1 text-chocolate/20">·</span>
-                          Cant: <strong class="text-chocolate font-bold">{{ detalle.cantidad }}</strong>
-                        </p>
-                        <div class="mt-2 flex items-center justify-between text-xs lg:text-sm">
-                          <span class="text-cafe">Unitario:{{ detalle.precio_unitario|cop }}</span>
-                          <span class="font-bold text-chocolate bg-mantequilla/40 px-2 py-0.5 rounded-md">Subtotal: {{ detalle.subtotal|cop }}</span>
-                        </div>
-                      </div>
-                    </div>
-                  {% empty %}
-                    <div class="rounded-[1.35rem] bg-white p-6 text-center text-sm text-cafe shadow-soft">
-                      Este pedido no tiene productos registrados.
-                    </div>
-                  {% endfor %}
-                </div>
-              </div>
-
-              {# ---------- COLUMNA DERECHA: INFO Y TOTALES ---------- #}
-              <div class="lg:col-span-5 flex flex-col gap-4">
-
-                {# Datos de entrega y comentarios #}
-                <div class="rounded-[1.35rem] bg-white p-4 lg:p-5 shadow-soft border border-chocolate/5">
-                  <h2 class="text-[11px] lg:text-xs font-bold uppercase tracking-widest2 text-cafe mb-3 flex items-center gap-2">
-                    <span class="h-2 w-2 rounded-full bg-azul"></span>
-                    Detalles de entrega
-                  </h2>
-                  <dl class="space-y-2.5 text-sm lg:text-base">
-                    <div class="flex justify-between gap-2 border-b border-chocolate/5 pb-2">
-                      <dt class="text-cafe">Cliente</dt>
-                      <dd class="font-semibold text-chocolate text-right">{{ pedido.nombre_contacto }}</dd>
-                    </div>
-                    <div class="flex justify-between gap-2 border-b border-chocolate/5 pb-2">
-                      <dt class="text-cafe">Teléfono</dt>
-                      <dd class="font-semibold text-chocolate text-right">{{ pedido.telefono_contacto|default:"No registrado" }}</dd>
-                    </div>
-                    {% if pedido.domicilio == 'domicilio' and pedido.direccion_entrega %}
-                      <div class="flex justify-between gap-2 border-b border-chocolate/5 pb-2">
-                        <dt class="text-cafe">Dirección</dt>
-                        <dd class="font-semibold text-chocolate text-right">{{ pedido.direccion_entrega }}</dd>
-                      </div>
-                    {% endif %}
-                  </dl>
-
-                  {% if pedido.comentarios %}
-                    <div class="mt-5">
-                      <h3 class="text-[10px] font-bold uppercase tracking-widest2 text-cafe mb-2 flex items-center gap-1.5">
-                        <span class="h-1.5 w-1.5 rounded-full bg-rosa"></span>
-                        Datos y Notas del pedido
-                      </h3>
-                      <div class="comment-content hidden">{{ pedido.comentarios }}</div>
-                      <div class="comment-output mt-2"></div>
-                    </div>
-                  {% endif %}
-                </div>
-
-                {# Totales y Botón Entregar #}
-                <div class="mt-auto rounded-[1.35rem] bg-chocolate text-mantequilla p-5 lg:p-6 shadow-soft relative overflow-hidden">
-                  <span class="absolute -top-4 -right-4 text-mantequilla/10 text-6xl rotate-12 pointer-events-none">★</span>
-
-                  <div class="flex justify-between text-sm lg:text-base mb-2">
-                    <span class="text-mantequilla/70">Subtotal</span>
-                    <span>{{ pedido.subtotal|cop }}</span>
-                  </div>
-                  {% if pedido.descuento %}
-                    <div class="flex justify-between text-sm lg:text-base mb-2 text-rosa">
-                      <span class="text-rosa/80">Descuento</span>
-                      <span>{{ pedido.descuento|cop }}</span>
-                    </div>
-                  {% endif %}
-
-                  <div class="flex justify-between items-baseline border-t border-mantequilla/20 pt-3 mt-3">
-                    <span class="text-xs lg:text-sm font-bold uppercase tracking-widest2">Total a cobrar</span>
-                    <span class="font-display text-2xl lg:text-3xl font-bold text-mantequilla">{{ pedido.total|cop }}</span>
-                  </div>
-
-                  {# --- BOTÓN ENTREGADO --- #}
-                  <form method="post" action="{% url 'marcar_entregado' pedido.id %}" class="mt-5">
-                    {% csrf_token %}
-                    <button type="submit" class="group w-full inline-flex items-center justify-center gap-2 rounded-full bg-mantequilla px-5 py-3.5 text-sm lg:text-base font-bold text-chocolate shadow-glow hover:bg-white hover:-translate-y-1 transition-all">
-                      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 transition-transform group-hover:scale-110" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M5 13l4 4L19 7" />
-                      </svg>
-                      Marcar como entregado
-                    </button>
-                  </form>
-                </div>
-
+              <h3 class="font-bold text-chocolate text-base truncate">{{ pedido.nombre_contacto }}</h3>
+              <p class="text-xs text-cafe mt-1.5">{{ pedido.creado|date:"d/m/Y · H:i" }}</p>
+              
+              <div class="mt-4 pt-4 border-t border-chocolate/10">
+                <p class="text-sm text-cafe flex items-center justify-between">
+                  <span>Total:</span>
+                  <strong class="text-chocolate text-base">{{ pedido.total|cop }}</strong>
+                </p>
               </div>
             </div>
+            <div class="mt-5 text-center">
+              <span class="inline-block w-full rounded-lg bg-crema py-2.5 text-sm font-bold text-chocolate group-hover:bg-mantequilla transition-colors">
+                Ver detalles
+              </span>
+            </div>
           </article>
+
+          {# ========================================================= #}
+          {# MODAL CON TODA LA INFORMACIÓN                        #}
+          {# ========================================================= #}
+          <div id="modal-{{ pedido.id }}" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 sm:p-6" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+            <!-- Fondo oscuro -->
+            <div class="absolute inset-0 bg-chocolate/60 backdrop-blur-sm transition-opacity" onclick="cerrarModal('modal-{{ pedido.id }}')"></div>
+
+            <!-- Contenido del Modal -->
+            <div class="relative bg-crema w-full max-w-6xl rounded-[2rem] shadow-2xl overflow-hidden flex flex-col max-h-[90vh] animate-in fade-in zoom-in duration-200">
+              
+              <!-- Cabecera del Modal -->
+              <div class="flex items-center justify-between px-6 py-4 bg-white border-b border-chocolate/10 shrink-0">
+                <div class="flex items-center gap-3">
+                  <span class="grid h-10 w-10 place-items-center rounded-xl bg-chocolate text-mantequilla font-display font-bold">
+                    #{{ pedido.id }}
+                  </span>
+                  <div>
+                    <h3 class="font-display font-bold text-chocolate text-lg">{{ pedido.nombre_contacto }}</h3>
+                    <p class="text-xs text-cafe">{{ pedido.creado|date:"d/m/Y · H:i" }}</p>
+                  </div>
+                </div>
+                <button onclick="cerrarModal('modal-{{ pedido.id }}')" class="h-10 w-10 flex items-center justify-center rounded-full bg-crema text-chocolate hover:bg-rosaClaro transition-colors">
+                  <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+                </button>
+              </div>
+
+              <!-- Cuerpo del Modal (Grid de 12 columnas en Desktop) -->
+              <div class="p-6 lg:p-8 overflow-y-auto flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
+                
+                <!-- Columna Izquierda: Productos y Notas (7 columnas) -->
+                <div class="lg:col-span-7 flex flex-col gap-6">
+                  
+                  <!-- Productos -->
+                  <div>
+                    <h4 class="text-xs font-bold uppercase tracking-widest2 text-cafe mb-3 flex items-center gap-2">
+                      <span class="h-2 w-2 rounded-full bg-mantequilla"></span> Productos
+                    </h4>
+                    <div class="flex flex-col gap-3">
+                      {% for detalle in pedido.detalles.all %}
+                        <div class="flex items-center gap-5 bg-white p-5 rounded-xl shadow-sm border border-chocolate/5">
+                          <div class="h-20 w-20 shrink-0 overflow-hidden rounded-xl bg-rosaClaro">
+                            {% if detalle.producto.imagen %}
+                              <img src="{{ detalle.producto.imagen.url }}" class="h-full w-full object-cover">
+                            {% else %}
+                              <img src="{{ detalle.producto.imagen_principal }}" class="h-full w-full object-cover">
+                            {% endif %}
+                          </div>
+                          <div class="flex-1 min-w-0">
+                            <p class="font-bold text-chocolate text-lg truncate">{{ detalle.producto.nombre }}</p>
+                            <p class="text-base text-cafe mt-1">Cant: <strong>{{ detalle.cantidad }}</strong> · {{ detalle.producto.porciones }} porc.</p>
+                            <p class="font-bold text-chocolate text-base mt-1">{{ detalle.subtotal|cop }}</p>
+                          </div>
+                        </div>
+                      {% endfor %}
+                    </div>
+                  </div>
+
+                  <!-- Notas del cliente (Más pequeñas y compactas) -->
+                  {% if pedido.comentarios %}
+                    <div class="bg-white p-4 lg:p-5 rounded-xl shadow-sm border border-chocolate/5">
+                      <h4 class="text-xs font-bold uppercase tracking-widest2 text-cafe mb-2">Notas del cliente</h4>
+                      <div class="comment-content hidden">{{ pedido.comentarios }}</div>
+                      <div class="comment-output"></div>
+                    </div>
+                  {% endif %}
+
+                </div>
+
+                <!-- Columna Derecha: Info y Acciones (5 columnas) -->
+                <div class="lg:col-span-5 flex flex-col gap-5">
+                  
+                  <!-- 1. Datos de entrega -->
+                  <div>
+                    <h4 class="text-xs font-bold uppercase tracking-widest2 text-cafe mb-3 flex items-center gap-2">
+                      <span class="h-2 w-2 rounded-full bg-rosa"></span> Datos de entrega
+                    </h4>
+                    <div class="bg-white p-5 rounded-xl shadow-sm border border-chocolate/5">
+                      <dl class="space-y-3 text-base">
+                        <div class="flex justify-between items-start gap-4"><dt class="text-cafe whitespace-nowrap">Teléfono:</dt><dd class="font-semibold text-chocolate text-right">{{ pedido.telefono_contacto|default:"—" }}</dd></div>
+                        <div class="flex justify-between items-start gap-4"><dt class="text-cafe whitespace-nowrap">Modalidad:</dt><dd class="font-semibold text-chocolate text-right">{{ pedido.get_domicilio_display }}</dd></div>
+                        {% if pedido.domicilio == 'domicilio' %}
+                          <div class="flex justify-between items-start gap-4"><dt class="text-cafe whitespace-nowrap">Dirección:</dt><dd class="font-semibold text-chocolate text-right leading-tight">{{ pedido.direccion_entrega }}</dd></div>
+                        {% endif %}
+                      </dl>
+                    </div>
+                  </div>
+
+                  <!-- 2. BANDA SEPARADA: Actualizar estado -->
+                  <div>
+                    <h4 class="text-xs font-bold uppercase tracking-widest2 text-cafe mb-3 flex items-center gap-2">
+                      <span class="h-2 w-2 rounded-full bg-chocolate"></span> Actualizar estado
+                    </h4>
+                    <div class="bg-white p-5 rounded-xl shadow-sm border border-chocolate/5">
+                      <form method="post" action="{% url 'cambiar_estado_pedido' pedido.id %}" class="flex flex-col gap-4">
+                        {% csrf_token %}
+                        <input type="hidden" name="redirect_to" value="todos_los_pedidos">
+                        
+                        <!-- Botones tipo radio en hilera -->
+                        <div class="flex flex-wrap gap-2">
+                          {% for val, label in pedido.ESTADOS %}
+                            <div class="relative">
+                              <input type="radio" name="estado" id="estado-{{ pedido.id }}-{{ val }}" value="{{ val }}" class="peer sr-only" {% if pedido.estado == val %}checked{% endif %}>
+                              <label for="estado-{{ pedido.id }}-{{ val }}" class="cursor-pointer inline-flex items-center justify-center rounded-full px-4 py-2 text-xs font-bold border transition-all duration-200 
+                                border-chocolate/20 text-chocolate bg-crema
+                                peer-checked:bg-chocolate peer-checked:text-mantequilla peer-checked:border-chocolate hover:bg-mantequilla/50">
+                                {{ label }}
+                              </label>
+                            </div>
+                          {% endfor %}
+                        </div>
+
+                        <!-- Botón de Confirmar -->
+                        <button type="submit" class="mt-1 w-full inline-flex items-center justify-center gap-2 rounded-lg bg-mantequilla px-4 py-3 text-sm font-bold text-chocolate shadow-soft hover:bg-chocolate hover:text-mantequilla transition-all">
+                          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                          Confirmar cambio
+                        </button>
+                      </form>
+                    </div>
+                  </div>
+
+                  <!-- 3. Totales -->
+                  <div class="mt-auto bg-chocolate p-5 rounded-xl shadow-soft text-mantequilla">
+                    <div class="flex justify-between text-base mb-2"><span class="text-mantequilla/70">Subtotal</span><span>{{ pedido.subtotal|cop }}</span></div>
+                    {% if pedido.descuento %}
+                      <div class="flex justify-between text-base mb-2"><span class="text-mantequilla/70">Descuento</span><span>-{{ pedido.descuento|cop }}</span></div>
+                    {% endif %}
+                    <div class="flex justify-between items-baseline border-t border-mantequilla/20 pt-4 mt-4">
+                      <span class="text-sm font-bold uppercase tracking-widest2">Total</span>
+                      <span class="font-display text-2xl font-bold">{{ pedido.total|cop }}</span>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+          </div>
         {% endfor %}
       </div>
 
       {# --- PAGINACIÓN --- #}
       {% if page_obj.has_other_pages %}
-        <nav class="mt-12 mb-8 flex flex-wrap items-center justify-center gap-1 md:gap-2">
+        <nav class="mt-10 mb-6 flex flex-wrap items-center justify-center gap-1 md:gap-2">
           {% if page_obj.has_previous %}
-            <a href="?page={{ page_obj.previous_page_number }}{% if busqueda %}&buscar={{ busqueda }}{% endif %}"
-               aria-label="Página anterior"
-               class="group grid h-10 w-10 place-items-center rounded-full text-chocolate transition hover:bg-mantequilla">
-              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 transition-transform group-hover:-translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M15 19l-7-7 7-7" />
-              </svg>
-            </a>
-          {% else %}
-            <span class="grid h-10 w-10 cursor-not-allowed place-items-center rounded-full text-chocolate/25">
-              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M15 19l-7-7 7-7" />
-              </svg>
-            </span>
+            <a href="?page={{ page_obj.previous_page_number }}{% if busqueda %}&buscar={{ busqueda }}{% endif %}{% if estado %}&estado={{ estado }}{% endif %}" class="grid h-9 w-9 place-items-center rounded-full text-chocolate hover:bg-mantequilla transition"><svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M15 19l-7-7 7-7" /></svg></a>
           {% endif %}
-
           {% for i in page_obj.paginator.page_range %}
             {% if page_obj.number == i %}
-              <span aria-current="page"
-                    class="relative grid h-10 w-10 place-items-center rounded-full bg-chocolate font-display text-sm font-bold text-mantequilla shadow-soft">
-                {{ i }}
-                <span class="absolute -right-0.5 -top-0.5 text-[10px] leading-none text-mantequilla">★</span>
-              </span>
+              <span class="grid h-9 w-9 place-items-center rounded-full bg-chocolate text-xs font-bold text-mantequilla">{{ i }}</span>
             {% elif i == 1 or i == page_obj.paginator.num_pages or i >= page_obj.number|add:'-1' and i <= page_obj.number|add:'1' %}
-              <a href="?page={{ i }}{% if busqueda %}&buscar={{ busqueda }}{% endif %}"
-                 class="grid h-10 w-10 place-items-center rounded-full font-display text-sm font-semibold text-chocolate/70 transition hover:bg-rosaClaro hover:text-chocolate">
-                {{ i }}
-              </a>
+              <a href="?page={{ i }}{% if busqueda %}&buscar={{ busqueda }}{% endif %}{% if estado %}&estado={{ estado }}{% endif %}" class="grid h-9 w-9 place-items-center rounded-full text-xs font-semibold text-chocolate/70 hover:bg-rosaClaro transition">{{ i }}</a>
             {% elif i == page_obj.number|add:'-2' or i == page_obj.number|add:'2' %}
-              <span class="grid h-10 w-6 place-items-center text-chocolate/30 select-none">…</span>
+              <span class="grid h-9 w-6 place-items-center text-chocolate/30">…</span>
             {% endif %}
           {% endfor %}
-
           {% if page_obj.has_next %}
-            <a href="?page={{ page_obj.next_page_number }}{% if busqueda %}&buscar={{ busqueda }}{% endif %}"
-               aria-label="Página siguiente"
-               class="group grid h-10 w-10 place-items-center rounded-full text-chocolate transition hover:bg-mantequilla">
-              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 transition-transform group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M9 5l7 7-7 7" />
-              </svg>
-            </a>
-          {% else %}
-            <span class="grid h-10 w-10 cursor-not-allowed place-items-center rounded-full text-chocolate/25">
-              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M9 5l7 7-7 7" />
-              </svg>
-            </span>
+            <a href="?page={{ page_obj.next_page_number }}{% if busqueda %}&buscar={{ busqueda }}{% endif %}{% if estado %}&estado={{ estado }}{% endif %}" class="grid h-9 w-9 place-items-center rounded-full text-chocolate hover:bg-mantequilla transition"><svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M9 5l7 7-7 7" /></svg></a>
           {% endif %}
         </nav>
       {% endif %}
-
-    {# ============ SIN RESULTADOS DE BÚSQUEDA ============ #}
-    {% elif busqueda %}
-      <div class="rounded-[2rem] bg-crema px-6 py-20 text-center shadow-soft border border-chocolate/5">
-        <div class="mx-auto grid h-20 w-20 place-items-center rounded-full bg-mantequilla text-chocolate shadow-glow">
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-9 w-9" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="11" cy="11" r="7"/>
-            <path d="M21 21l-4.3-4.3"/>
-          </svg>
-        </div>
-        <h3 class="mt-6 font-display text-2xl font-semibold text-chocolate">Sin resultados</h3>
-        <p class="mt-2 text-base text-cafe max-w-md mx-auto">
-          No encontramos pedidos en curso que coincidan con "<strong>{{ busqueda }}</strong>".
-        </p>
-        <a href="{% url 'todos_los_pedidos' %}"
-           class="mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-chocolate px-6 py-3 text-sm font-bold text-mantequilla shadow-soft hover:-translate-y-0.5 transition-all">
-          Limpiar búsqueda
-        </a>
-      </div>
-
-    {# ============ SIN PEDIDOS EN CURSO ============ #}
     {% else %}
-      <div class="rounded-[2rem] bg-crema px-6 py-20 text-center shadow-soft border border-chocolate/5">
-        <div class="mx-auto grid h-20 w-20 place-items-center rounded-full bg-mantequilla text-chocolate shadow-glow">
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-9 w-9" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M20 6L9 17l-5-5"/>
-          </svg>
+      <div class="rounded-[2rem] bg-crema px-6 py-16 text-center shadow-soft border border-chocolate/5">
+        <div class="mx-auto grid h-16 w-16 place-items-center rounded-full bg-mantequilla text-chocolate shadow-glow">
+          <svg class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
         </div>
-        <h3 class="mt-6 font-display text-2xl font-semibold text-chocolate">Todo al día</h3>
-        <p class="mt-2 text-base text-cafe max-w-md mx-auto">
-          No tienes pedidos confirmados pendientes de entregar. ¡Buen trabajo!
-        </p>
+        <h3 class="mt-4 font-display text-xl font-semibold text-chocolate">Sin resultados</h3>
+        <p class="mt-1 text-sm text-cafe">No encontramos pedidos que coincidan con los filtros.</p>
+        <a href="{% url 'todos_los_pedidos' %}" class="mt-4 inline-flex items-center justify-center gap-2 rounded-full bg-chocolate px-5 py-2.5 text-sm font-bold text-mantequilla shadow-soft hover:-translate-y-0.5 transition-all">Limpiar filtros</a>
       </div>
     {% endif %}
-
   </div>
 </section>
+
+<!-- Script para Modales y Comentarios -->
+<script>
+  function abrirModal(id) {
+    const modal = document.getElementById(id);
+    if (modal) {
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+  }
+
+  function cerrarModal(id) {
+    const modal = document.getElementById(id);
+    if (modal) {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+  }
+
+  document.addEventListener('keydown', function(event) {
+    if (event.key === 'Escape') {
+      document.querySelectorAll('[id^="modal-"]').forEach(modal => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      });
+    }
+  });
+
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.comment-content').forEach(inputEl => {
+      const rawText = inputEl.textContent.trim();
+      if (!rawText || rawText === 'None') return;
+
+      const outputEl = inputEl.nextElementSibling;
+
+      if (!rawText.includes('|')) {
+        outputEl.innerHTML = `
+          <div class="rounded-lg bg-[#FFFDF5] p-3 text-sm text-chocolate border-l-4 border-mantequilla">
+              <p class="whitespace-pre-line leading-relaxed">${escapeHTML(rawText)}</p>
+          </div>
+        `;
+        return;
+      }
+
+      const parts = rawText.split('|').map(p => p.trim());
+      let logistics = [];
+      let notes = '';
+
+      parts.forEach(part => {
+        const lower = part.toLowerCase();
+        if (lower.startsWith('notas:') || lower.startsWith('comentarios:') || lower.startsWith('comentario:')) {
+          notes = part.substring(part.indexOf(':') + 1).trim();
+        } else {
+          logistics.push(part);
+        }
+      });
+
+      let html = '';
+      if (logistics.length > 0) {
+        html += '<ul class="space-y-2 text-sm bg-[#FFFDF5] p-4 rounded-lg border border-mantequilla/40 mb-3">';
+        logistics.forEach(item => {
+          const colonIndex = item.indexOf(':');
+          if (colonIndex !== -1) {
+            const key = item.substring(0, colonIndex).trim();
+            const value = item.substring(colonIndex + 1).trim();
+            html += `<li class="flex justify-between items-start gap-4 border-b border-chocolate/5 pb-2 last:border-0 last:pb-0"><span class="text-cafe font-bold whitespace-nowrap">${escapeHTML(key)}</span><span class="text-chocolate font-medium text-right break-words">${escapeHTML(value)}</span></li>`;
+          } else {
+            html += `<li class="font-medium text-chocolate">${escapeHTML(item)}</li>`;
+          }
+        });
+        html += '</ul>';
+      }
+      if (notes) {
+        html += '<div class="rounded-lg bg-[#FFF5F5] p-3 border-l-4 border-rosa">';
+        html += `<p class="text-sm italic text-chocolate leading-relaxed">"${escapeHTML(notes)}"</p>`;
+        html += '</div>';
+      }
+      outputEl.innerHTML = html;
+    });
+  });
+
+  function escapeHTML(str) {
+    return str.replace(/[&<>'"]/g, tag => ({'&': '&amp;','<': '&lt;','>': '&gt;',"'": '&#39;','"': '&quot;'}[tag]));
+  }
+</script>
 {% endblock %}

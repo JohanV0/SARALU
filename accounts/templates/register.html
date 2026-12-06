@@ -3,7 +3,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Crear cuenta — SARALU</title>
 
   <script src="https://cdn.tailwindcss.com"></script>
@@ -26,23 +26,27 @@
           },
           boxShadow: {
             soft: "0 8px 30px -14px rgba(74, 53, 40, 0.20)",
-            lift: "0 24px 55px -25px rgba(74, 53, 40, 0.30)",
-            glow: "0 12px 40px -12px rgba(255, 217, 122, 0.55)",
+            lift: "0 24px 55px -25px rgba(74, 53, 40, 0.35)",
+            glass: "0 30px 70px -30px rgba(74, 53, 40, 0.40), inset 0 1px 0 rgba(255,255,255,0.8)",
           },
-          letterSpacing: { widest2: "0.3em" },
           keyframes: {
             float: {
               "0%,100%": { transform: "translateY(0) rotate(var(--r,0deg))" },
-              "50%": { transform: "translateY(-16px) rotate(calc(var(--r,0deg) + 14deg))" },
+              "50%": { transform: "translateY(-14px) rotate(calc(var(--r,0deg) + 10deg))" },
             },
             twinkle: {
               "0%,100%": { opacity: ".4", transform: "scale(.85)" },
               "50%": { opacity: "1", transform: "scale(1.2)" },
             },
+            rise: {
+              "0%": { opacity: "0", transform: "translateY(14px)" },
+              "100%": { opacity: "1", transform: "translateY(0)" },
+            },
           },
           animation: {
-            float: "float 6s ease-in-out infinite",
+            float: "float 7s ease-in-out infinite",
             twinkle: "twinkle 2.6s ease-in-out infinite",
+            rise: "rise .7s ease-out both",
           },
         },
       },
@@ -51,259 +55,232 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Pacifico&family=Nunito:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Pacifico&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    .sprinkles {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cg stroke-linecap='round' stroke-width='6'%3E%3Cpath d='M30 40l14 -6' stroke='%23f4b8c8'/%3E%3Cpath d='M150 28l6 14' stroke='%23ffd97a'/%3E%3Cpath d='M205 90l14 5' stroke='%23b1c8ea'/%3E%3Cpath d='M70 120l12 -10' stroke='%23ffd97a'/%3E%3Cpath d='M170 170l-12 -8' stroke='%23f4b8c8'/%3E%3Cpath d='M20 195l8 12' stroke='%23b1c8ea'/%3E%3Cpath d='M110 215l14 3' stroke='%23f4b8c8'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 240px 240px;
+    }
+    html { scrollbar-width: none; -ms-overflow-style: none; }
+    html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-float, .animate-rise, .animate-twinkle { animation: none !important; }
+    }
+  </style>
 </head>
 
-<body class="relative flex min-h-[100dvh] items-center justify-center overflow-x-hidden bg-crema px-3 py-10 font-body antialiased text-chocolate selection:bg-rosaClaro selection:text-chocolate sm:px-4 sm:py-16">
+<body class="min-h-[100dvh] overflow-x-hidden bg-crema font-body text-chocolate antialiased selection:bg-rosaClaro selection:text-chocolate">
 
-  <!-- ===== FONDO: logo disimulado ===== -->
-  <div class="pointer-events-none fixed inset-0" aria-hidden="true">
-    <div class="absolute inset-0 bg-center bg-no-repeat opacity-[0.40] blur-[2px] mix-blend-multiply
-                [-webkit-mask-image:radial-gradient(circle,black_30%,transparent_68%)]
-                [mask-image:radial-gradient(circle,black_30%,transparent_68%)]"
-         style="background-image:url('{% static 'img/logo.png' %}'); background-size:min(1200px,160vw) auto;">
-    </div>
-    <div class="absolute -top-32 -left-32 h-72 w-72 rounded-full bg-rosa/35 blur-3xl sm:h-96 sm:w-96"></div>
-    <div class="absolute -bottom-32 -right-32 h-72 w-72 rounded-full bg-mantequilla/50 blur-3xl sm:h-96 sm:w-96"></div>
-    <div class="absolute top-1/3 -right-24 h-56 w-56 rounded-full bg-azul/30 blur-3xl sm:h-72 sm:w-72"></div>
+  <!-- ===== FONDO ===== -->
+  <div class="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true"
+       style="background:
+         radial-gradient(60rem 40rem at 0% 0%, rgba(244,184,200,.55), transparent 60%),
+         radial-gradient(50rem 36rem at 100% 100%, rgba(255,217,122,.65), transparent 60%),
+         radial-gradient(40rem 30rem at 100% 0%, rgba(177,200,234,.50), transparent 60%),
+         #fdf8e7;">
+
+    <div class="sprinkles absolute inset-0 opacity-25"></div>
+
+    <!-- Donas (solo dos) -->
+    <div class="absolute -left-24 top-[12%] h-72 w-72 rounded-full border-[44px] border-rosa/60 sm:h-96 sm:w-96 sm:border-[56px] animate-float" style="--r:0deg"></div>
+    <div class="absolute -right-20 bottom-[8%] h-64 w-64 rounded-full border-[40px] border-mantequilla/80 sm:h-80 sm:w-80 sm:border-[50px] animate-float" style="--r:0deg; animation-delay:-3s"></div>
+
+    <!-- Fresas, ponqués y croissant -->
+    <span class="absolute right-[6%] top-[3%] select-none text-4xl opacity-60 sm:right-[8%] sm:top-[5%] sm:text-6xl animate-float" style="--r:12deg; animation-delay:-2s">🧁</span>
+    <span class="absolute bottom-[3%] left-[6%] select-none text-4xl opacity-60 sm:bottom-[5%] sm:left-[8%] sm:text-6xl animate-float" style="--r:-6deg; animation-delay:-4s">🧁</span>
+    <span class="absolute bottom-[3%] right-[7%] select-none text-3xl opacity-60 sm:bottom-[6%] sm:right-[9%] sm:text-5xl animate-float" style="--r:18deg; animation-delay:-1s">🍓</span>
+    <span class="absolute left-[44%] top-[2%] hidden select-none text-4xl opacity-50 lg:block animate-float" style="--r:20deg; animation-delay:-5s">🥐</span>
   </div>
 
-  <!-- ===== Chispitas flotando + estrellas ===== -->
-  <div class="pointer-events-none fixed inset-0" aria-hidden="true">
-    <span class="absolute top-[14%] left-[10%] h-1.5 w-5 rounded-full bg-rosa animate-float" style="--r:35deg"></span>
-    <span class="absolute top-[26%] right-[12%] h-1.5 w-5 rounded-full bg-mantequilla animate-float" style="--r:-30deg; animation-delay:-2s"></span>
-    <span class="absolute bottom-[22%] left-[14%] h-1.5 w-5 rounded-full bg-azul animate-float" style="--r:70deg; animation-delay:-4s"></span>
-    <span class="absolute bottom-[12%] right-[18%] h-1.5 w-5 rounded-full bg-rosa animate-float" style="--r:-60deg; animation-delay:-1s"></span>
-    <span class="hidden sm:block absolute top-[48%] left-[5%] h-1.5 w-4 rounded-full bg-mantequilla animate-float" style="--r:10deg; animation-delay:-3s"></span>
-    <span class="hidden sm:block absolute top-[8%] right-[30%] h-1.5 w-4 rounded-full bg-azul animate-float" style="--r:-15deg; animation-delay:-5s"></span>
+  <!-- ===== CONTENIDO ===== -->
+  <div class="relative z-10 mx-auto grid min-h-[100dvh] w-full max-w-7xl items-center gap-8 px-4 py-8 sm:px-8 lg:grid-cols-[1fr_1.25fr] lg:py-4 lg:gap-12 lg:px-12">
 
-    <span class="absolute top-16 left-[14%] text-mantequilla text-2xl sm:text-3xl animate-twinkle">✦</span>
-    <span class="absolute bottom-20 right-[8%] text-rosa text-xl sm:text-2xl animate-twinkle" style="animation-delay:-1s">✦</span>
-    <span class="hidden sm:block absolute top-[40%] right-[6%] text-azul text-xl animate-twinkle" style="animation-delay:-2s">✦</span>
-    <span class="hidden sm:block absolute bottom-[30%] left-[8%] text-rosa text-xl animate-twinkle" style="animation-delay:-.5s">✦</span>
-  </div>
-
-  <!-- ===== Tarjeta ===== -->
-  <div class="relative z-10 mt-8 w-full max-w-md sm:mt-10 sm:max-w-xl lg:max-w-2xl">
-
-    <!-- Osito del logo asomando -->
-    <div class="absolute -top-11 left-1/2 z-20 h-22 w-22 -translate-x-1/2 overflow-hidden rounded-full bg-crema ring-4 ring-white shadow-lift
-                sm:-top-14 sm:h-28 sm:w-28">
-      <img src="{% static 'img/logo.png' %}" alt="Logo SARALU"
-           class="absolute max-w-none"
-           style="width:225px; left:-19px; top:-66px;" />
-    </div>
-
-    <main class="relative rounded-[2rem] bg-white/65 px-4 pb-8 pt-14 shadow-lift ring-1 ring-white/80 backdrop-blur-xl
-                 outline outline-2 outline-dashed outline-rosa/60 outline-offset-[-12px]
-                 sm:rounded-[2.5rem] sm:px-8 sm:pb-9 sm:pt-20 sm:outline-offset-[-14px]
-                 lg:px-10">
-
-      <!-- Título -->
-      <div class="mb-7 text-center sm:mb-8">
-        <div class="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1.5 shadow-soft sm:px-4 sm:py-2">
-          <span class="h-2 w-2 rounded-full bg-mantequilla"></span>
-          <span class="text-[9px] font-bold uppercase tracking-widest2 text-cafe sm:text-xs">
-            Únete a SARALU
-          </span>
-        </div>
-
-        <h1 class="mt-4 font-display text-3xl font-semibold leading-[1.1] tracking-tight text-chocolate sm:mt-5 sm:text-4xl lg:text-5xl">
-          Crea tu<br />
-          <span class="font-script text-rosa text-4xl sm:text-5xl lg:text-6xl inline-block mt-1 pb-2 leading-[1.3] sm:mt-2">
-            cuenta
-          </span>
-        </h1>
-        <p class="mt-1 text-xs text-cafe sm:text-sm">Regístrate para endulzar tu día.</p>
+    <!-- ===== PANEL DE MARCA (solo escritorio) ===== -->
+    <section class="hidden animate-rise flex-col items-center text-center lg:flex">
+      <div class="h-52 w-52 overflow-hidden rounded-full bg-crema shadow-lift ring-[10px] ring-white/80 xl:h-60 xl:w-60 3xl:h-72 3xl:w-72">
+        <img src="{% static 'img/logo.png' %}" alt="Logo SARALU" class="h-full w-full object-cover object-center" />
       </div>
 
-      <!-- ============================================================
-           ERRORES · con temática SARALU
-           - Fondo rosa suave (rosaClaro) + anillo rosa + shadow-soft
-           - Osito 🐻 del logo asomando a la izquierda
-           - Título en fuente display (Fredoka) color chocolate
-           - Chispitas decorativas que hacen twinkle
-           - Cada error con badge rosa circular en vez del "•" normal
-      ============================================================ -->
-      {% if errores %}
-      <div class="relative mb-6 overflow-hidden rounded-3xl bg-rosaClaro/90 px-5 py-4 shadow-soft ring-2 ring-rosa/50 backdrop-blur-sm">
-        <!-- Chispitas decorativas -->
-        <span class="pointer-events-none absolute -right-1 -top-2 text-2xl text-rosa/50 animate-twinkle" aria-hidden="true">✦</span>
-        <span class="pointer-events-none absolute bottom-2 right-8 text-base text-mantequilla/70 animate-twinkle" style="animation-delay:-1s" aria-hidden="true">✦</span>
+      <h2 class="mt-8 font-display text-4xl font-semibold leading-tight text-chocolate xl:text-5xl 3xl:text-6xl">
+        Únete a la<br />familia SARALU
+      </h2>
+      <p class="mt-3 font-script text-2xl text-rosa xl:text-3xl">¡Te estábamos esperando!</p>
 
-        <div class="relative flex items-start gap-3">
-          <!-- Osito del logo -->
-          <div class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-white shadow-soft ring-2 ring-white/80">
-            <span class="text-xl" aria-hidden="true">🐻</span>
-          </div>
+      <ul class="mt-8 flex flex-wrap justify-center gap-3 text-sm font-bold text-chocolate">
+        <li class="rounded-full bg-white/70 px-4 py-2 shadow-soft backdrop-blur-sm">🍩 Pedidos más rápidos</li>
+        <li class="rounded-full bg-white/70 px-4 py-2 shadow-soft backdrop-blur-sm">🎂 Tus favoritos guardados</li>
+        <li class="rounded-full bg-white/70 px-4 py-2 shadow-soft backdrop-blur-sm">💛 Novedades dulces</li>
+      </ul>
+    </section>
 
-          <div class="min-w-0 flex-1">
-            <p class="font-display text-sm font-semibold text-chocolate">
-              ¡Ups! Revisa estos detallitos
-            </p>
-            <ul class="mt-2 space-y-1.5 text-xs text-cafe sm:text-sm">
-              {% for error in errores %}
-              <li class="flex items-start gap-2">
-                <span class="mt-0.5 inline-flex h-4 w-4 flex-shrink-0 items-center justify-center rounded-full bg-rosa text-[10px] font-bold text-white shadow-sm">!</span>
-                <span class="font-medium">{{ error }}</span>
-              </li>
-              {% endfor %}
-            </ul>
+    <!-- ===== TARJETA DE REGISTRO ===== -->
+    <div class="flex animate-rise justify-center" style="animation-delay:.1s">
+      <main class="relative mt-10 w-full max-w-md rounded-[2rem] bg-white/65 px-5 pb-6 pt-4 shadow-glass ring-1 ring-white/80 backdrop-blur-xl backdrop-saturate-150 sm:mt-12 sm:max-w-xl sm:rounded-[2.5rem] sm:px-9 sm:pb-8 lg:mt-0 lg:max-w-2xl">
+
+        <!-- Logo compacto (móvil / tablet) -->
+        <div class="mx-auto -mt-14 mb-4 h-20 w-20 overflow-hidden rounded-full bg-crema shadow-lift ring-4 ring-white sm:-mt-16 sm:h-24 sm:w-24 lg:hidden">
+          <img src="{% static 'img/logo.png' %}" alt="Logo SARALU" class="h-full w-full object-cover object-center" />
+        </div>
+
+        <!-- Título -->
+        <div class="mb-5 text-center lg:mb-4 lg:pt-1">
+          <h1 class="font-display text-2xl font-semibold leading-[1.5] text-chocolate sm:text-3xl lg:text-4xl">
+            Crea tu
+            <span class="ml-1 inline-block font-script text-3xl leading-[1.3] text-rosa [text-shadow:0_1px_0_rgba(255,255,255,.8)] sm:text-4xl lg:text-5xl">cuenta</span>
+          </h1>
+          <p class="mt-1 text-sm font-semibold text-cafe sm:text-base">Regístrate para endulzar tu día.</p>
+        </div>
+
+        <!-- Errores de Django -->
+        {% if errores %}
+        <div role="alert" class="relative mb-6 overflow-hidden rounded-3xl bg-rosaClaro px-5 py-4 shadow-soft ring-2 ring-rosa/50">
+          <span class="pointer-events-none absolute -right-1 -top-2 text-2xl text-rosa/60 animate-twinkle" aria-hidden="true">✦</span>
+          <span class="pointer-events-none absolute bottom-2 right-8 text-base text-mantequilla animate-twinkle" style="animation-delay:-1s" aria-hidden="true">✦</span>
+
+          <div class="relative flex items-start gap-3">
+            <div class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-white shadow-soft ring-2 ring-white/80">
+              <span class="text-xl" aria-hidden="true">🐻</span>
+            </div>
+            <div class="min-w-0 flex-1">
+              <p class="font-display text-sm font-semibold text-chocolate sm:text-base">¡Ups! Revisa estos detallitos</p>
+              <ul class="mt-2 space-y-1.5 text-sm text-chocolate/80">
+                {% for error in errores %}
+                <li class="flex items-start gap-2">
+                  <span class="mt-0.5 inline-flex h-4 w-4 flex-shrink-0 items-center justify-center rounded-full bg-rosa text-[10px] font-bold text-white">!</span>
+                  <span class="font-semibold">{{ error }}</span>
+                </li>
+                {% endfor %}
+              </ul>
+            </div>
           </div>
         </div>
-      </div>
-      {% endif %}
+        {% endif %}
 
-      <form method="POST" class="space-y-4 sm:space-y-5">
-        {% csrf_token %}
+        <form method="POST" class="space-y-4 lg:space-y-3">
+          {% csrf_token %}
 
-        <!-- Fila 1: Usuario | Nombre | Apellido -->
-        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          <div class="sm:col-span-2 lg:col-span-1">
-            <label for="username" class="mb-1.5 ml-4 block text-[10px] font-bold uppercase tracking-widest2 text-cafe sm:text-[11px]">Usuario</label>
+          <!-- Usuario -->
+          <div>
+            <label for="username" class="mb-1.5 ml-4 block text-sm font-bold text-chocolate">Usuario</label>
             <div class="group relative">
-              <svg class="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-cafe/50 transition-colors group-focus-within:text-rosa"
-                   fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+              <svg class="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-cafe/70 transition-colors group-focus-within:text-chocolate"
+                   fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
               </svg>
-              <input
-                type="text"
-                name="username"
-                id="username"
-                placeholder="Usuario"
-                value="{{ datos.username|default:'' }}"
-                required
-                autocomplete="username"
-                class="w-full rounded-full bg-white/85 py-3 pl-12 pr-4 text-sm text-chocolate placeholder-cafe/50
-                       shadow-soft ring-1 ring-transparent transition
-                       focus:outline-none focus:ring-2 focus:ring-rosa sm:py-3.5 sm:pr-5" />
+              <input type="text" name="username" id="username" placeholder="Elige un usuario"
+                     value="{{ datos.username|default:'' }}" required autocomplete="username"
+                     autocapitalize="none" autocorrect="off" spellcheck="false"
+                     class="w-full rounded-full bg-white/85 py-3 lg:py-2.5 pl-12 pr-5 text-base text-chocolate placeholder-cafe/60 shadow-soft ring-1 ring-white transition focus:bg-white focus:outline-none focus:ring-2 focus:ring-rosa" />
             </div>
           </div>
 
-          <div>
-            <label for="first_name" class="mb-1.5 ml-4 block text-[10px] font-bold uppercase tracking-widest2 text-cafe sm:text-[11px]">Nombre</label>
-            <input
-              type="text"
-              name="first_name"
-              id="first_name"
-              placeholder="Nombre"
-              value="{{ datos.first_name|default:'' }}"
-              required
-              autocomplete="given-name"
-              class="w-full rounded-full bg-white/85 px-5 py-3 text-sm text-chocolate placeholder-cafe/50
-                     shadow-soft ring-1 ring-transparent transition
-                     focus:outline-none focus:ring-2 focus:ring-rosa sm:py-3.5" />
+          <!-- Nombre | Apellido -->
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label for="first_name" class="mb-1.5 ml-4 block text-sm font-bold text-chocolate">Nombre</label>
+              <input type="text" name="first_name" id="first_name" placeholder="Tu nombre"
+                     value="{{ datos.first_name|default:'' }}" required autocomplete="given-name"
+                     class="w-full rounded-full bg-white/85 px-5 py-3 lg:py-2.5 text-base text-chocolate placeholder-cafe/60 shadow-soft ring-1 ring-white transition focus:bg-white focus:outline-none focus:ring-2 focus:ring-rosa" />
+            </div>
+            <div>
+              <label for="last_name" class="mb-1.5 ml-4 block text-sm font-bold text-chocolate">Apellido</label>
+              <input type="text" name="last_name" id="last_name" placeholder="Tu apellido"
+                     value="{{ datos.last_name|default:'' }}" required autocomplete="family-name"
+                     class="w-full rounded-full bg-white/85 px-5 py-3 lg:py-2.5 text-base text-chocolate placeholder-cafe/60 shadow-soft ring-1 ring-white transition focus:bg-white focus:outline-none focus:ring-2 focus:ring-rosa" />
+            </div>
           </div>
 
+          <!-- Correo -->
           <div>
-            <label for="last_name" class="mb-1.5 ml-4 block text-[10px] font-bold uppercase tracking-widest2 text-cafe sm:text-[11px]">Apellido</label>
-            <input
-              type="text"
-              name="last_name"
-              id="last_name"
-              placeholder="Apellido"
-              value="{{ datos.last_name|default:'' }}"
-              required
-              autocomplete="family-name"
-              class="w-full rounded-full bg-white/85 px-5 py-3 text-sm text-chocolate placeholder-cafe/50
-                     shadow-soft ring-1 ring-transparent transition
-                     focus:outline-none focus:ring-2 focus:ring-rosa sm:py-3.5" />
-          </div>
-        </div>
-
-        <!-- Fila 2: Correo | Contraseña | Confirmar -->
-        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          <div class="sm:col-span-2 lg:col-span-1">
-            <label for="email" class="mb-1.5 ml-4 block text-[10px] font-bold uppercase tracking-widest2 text-cafe sm:text-[11px]">Correo</label>
+            <label for="email" class="mb-1.5 ml-4 block text-sm font-bold text-chocolate">Correo</label>
             <div class="group relative">
-              <svg class="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-cafe/50 transition-colors group-focus-within:text-rosa"
-                   fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+              <svg class="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-cafe/70 transition-colors group-focus-within:text-chocolate"
+                   fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
               </svg>
-              <input
-                type="email"
-                name="email"
-                id="email"
-                placeholder="tucorreo@ejemplo.com"
-                value="{{ datos.email|default:'' }}"
-                required
-                autocomplete="email"
-                class="w-full rounded-full bg-white/85 py-3 pl-12 pr-4 text-sm text-chocolate placeholder-cafe/50
-                       shadow-soft ring-1 ring-transparent transition
-                       focus:outline-none focus:ring-2 focus:ring-rosa sm:py-3.5 sm:pr-5" />
+              <input type="email" name="email" id="email" placeholder="tucorreo@ejemplo.com"
+                     value="{{ datos.email|default:'' }}" required autocomplete="email"
+                     class="w-full rounded-full bg-white/85 py-3 lg:py-2.5 pl-12 pr-5 text-base text-chocolate placeholder-cafe/60 shadow-soft ring-1 ring-white transition focus:bg-white focus:outline-none focus:ring-2 focus:ring-rosa" />
             </div>
           </div>
 
-          <div>
-            <label for="password1" class="mb-1.5 ml-4 block text-[10px] font-bold uppercase tracking-widest2 text-cafe sm:text-[11px]">Contraseña</label>
-            <div class="group relative">
-              <svg class="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-cafe/50 transition-colors group-focus-within:text-rosa"
-                   fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
-              </svg>
-              <input
-                type="password"
-                name="password1"
-                id="password1"
-                placeholder="Contraseña"
-                value="{{ datos.password1|default:'' }}"
-                required
-                autocomplete="new-password"
-                class="w-full rounded-full bg-white/85 py-3 pl-12 pr-4 text-sm text-chocolate placeholder-cafe/50
-                       shadow-soft ring-1 ring-transparent transition
-                       focus:outline-none focus:ring-2 focus:ring-rosa sm:py-3.5 sm:pr-5" />
+          <!-- Contraseña | Confirmar -->
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label for="password1" class="mb-1.5 ml-4 block text-sm font-bold text-chocolate">Contraseña</label>
+              <div class="group relative">
+                <svg class="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-cafe/70 transition-colors group-focus-within:text-chocolate"
+                     fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+                </svg>
+                <input type="password" name="password1" id="password1" placeholder="Crea una contraseña"
+                       value="{{ datos.password1|default:'' }}" required autocomplete="new-password"
+                       class="w-full rounded-full bg-white/85 py-3 lg:py-2.5 pl-12 pr-12 text-base text-chocolate placeholder-cafe/60 shadow-soft ring-1 ring-white transition focus:bg-white focus:outline-none focus:ring-2 focus:ring-rosa" />
+                <button type="button" data-toggle="password1" aria-label="Mostrar contraseña"
+                        class="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-1.5 text-cafe/70 transition-colors hover:text-chocolate focus:outline-none focus-visible:ring-2 focus-visible:ring-rosa">
+                  <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <label for="password2" class="mb-1.5 ml-4 block text-sm font-bold text-chocolate">Confirmar contraseña</label>
+              <div class="group relative">
+                <svg class="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-cafe/70 transition-colors group-focus-within:text-chocolate"
+                     fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+                </svg>
+                <input type="password" name="password2" id="password2" placeholder="Repítela"
+                       value="{{ datos.password2|default:'' }}" required autocomplete="new-password"
+                       class="w-full rounded-full bg-white/85 py-3 lg:py-2.5 pl-12 pr-12 text-base text-chocolate placeholder-cafe/60 shadow-soft ring-1 ring-white transition focus:bg-white focus:outline-none focus:ring-2 focus:ring-rosa" />
+                <button type="button" data-toggle="password2" aria-label="Mostrar contraseña"
+                        class="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-1.5 text-cafe/70 transition-colors hover:text-chocolate focus:outline-none focus-visible:ring-2 focus-visible:ring-rosa">
+                  <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                </button>
+              </div>
             </div>
           </div>
 
-          <div>
-            <label for="password2" class="mb-1.5 ml-4 block text-[10px] font-bold uppercase tracking-widest2 text-cafe sm:text-[11px]">Confirmar</label>
-            <div class="group relative">
-              <svg class="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-cafe/50 transition-colors group-focus-within:text-rosa"
-                   fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
-              </svg>
-              <input
-                type="password"
-                name="password2"
-                id="password2"
-                placeholder="Repite"
-                value="{{ datos.password2|default:'' }}"
-                required
-                autocomplete="new-password"
-                class="w-full rounded-full bg-white/85 py-3 pl-12 pr-4 text-sm text-chocolate placeholder-cafe/50
-                       shadow-soft ring-1 ring-transparent transition
-                       focus:outline-none focus:ring-2 focus:ring-rosa sm:py-3.5 sm:pr-5" />
-            </div>
-          </div>
-        </div>
-
-        <!-- Botón -->
-        <div class="pt-1 lg:flex lg:justify-center">
-          <button
-            type="submit"
-            class="group inline-flex w-full items-center justify-center gap-3 rounded-full bg-chocolate px-7 py-3.5 text-sm font-bold text-mantequilla
-                   shadow-soft transition-all hover:-translate-y-1 hover:bg-cafe active:scale-[0.98] lg:w-72">
+          <!-- Botón -->
+          <button type="submit"
+                  class="group mt-1 inline-flex w-full items-center justify-center gap-3 rounded-full bg-chocolate px-7 py-3.5 text-base font-bold text-mantequilla shadow-soft transition-all hover:-translate-y-0.5 hover:bg-cafe focus:outline-none focus-visible:ring-4 focus-visible:ring-rosa/60 active:scale-[0.98]">
             Crear cuenta
-            <svg class="h-4 w-4 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            <svg class="h-4 w-4 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </button>
-        </div>
 
-        <p class="text-center text-xs text-cafe sm:text-sm">
-          ¿Ya tienes cuenta?
-          <a href="{% url 'login' %}"
-             class="font-bold text-chocolate underline decoration-rosa decoration-2 underline-offset-4 transition-colors hover:text-cafe">
-            Inicia sesión
+          <p class="text-center text-sm text-chocolate sm:text-base">
+            ¿Ya tienes cuenta?
+            <a href="{% url 'login' %}" class="font-bold underline decoration-rosa decoration-2 underline-offset-4 transition-colors hover:text-cafe">Inicia sesión</a>
+          </p>
+        </form>
+
+        <div class="mt-4 text-center">
+          <a href="{% url 'home' %}" class="inline-flex items-center gap-2 text-sm font-bold text-cafe transition-colors hover:text-chocolate">
+            <span aria-hidden="true">←</span> Volver al inicio
           </a>
-        </p>
-      </form>
-
-      <div class="mt-5 text-center sm:mt-6">
-        <a href="{% url 'home' %}"
-           class="inline-flex items-center gap-2 text-[9px] font-bold uppercase tracking-widest2 text-cafe/70 transition-colors hover:text-chocolate sm:text-[10px]">
-          <span aria-hidden="true">←</span> Volver al inicio
-        </a>
-      </div>
-    </main>
+        </div>
+      </main>
+    </div>
   </div>
+
+  <script>
+    // Mostrar / ocultar contraseña (ambos campos)
+    document.querySelectorAll('[data-toggle]').forEach(function (btn) {
+      var input = document.getElementById(btn.dataset.toggle);
+      if (!input) return;
+      btn.addEventListener('click', function () {
+        var show = input.type === 'password';
+        input.type = show ? 'text' : 'password';
+        btn.setAttribute('aria-label', show ? 'Ocultar contraseña' : 'Mostrar contraseña');
+      });
+    });
+  </script>
 </body>
 </html>

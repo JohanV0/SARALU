@@ -26,23 +26,22 @@
           },
           boxShadow: {
             soft: "0 8px 30px -14px rgba(74, 53, 40, 0.20)",
-            lift: "0 24px 55px -25px rgba(74, 53, 40, 0.30)",
-            glow: "0 12px 40px -12px rgba(255, 217, 122, 0.55)",
+            lift: "0 24px 55px -25px rgba(74, 53, 40, 0.35)",
+            glass: "0 30px 70px -30px rgba(74, 53, 40, 0.40), inset 0 1px 0 rgba(255,255,255,0.8)",
           },
-          letterSpacing: { widest2: "0.3em" },
           keyframes: {
             float: {
               "0%,100%": { transform: "translateY(0) rotate(var(--r,0deg))" },
-              "50%": { transform: "translateY(-16px) rotate(calc(var(--r,0deg) + 14deg))" },
+              "50%": { transform: "translateY(-14px) rotate(calc(var(--r,0deg) + 10deg))" },
             },
-            twinkle: {
-              "0%,100%": { opacity: ".4", transform: "scale(.85)" },
-              "50%": { opacity: "1", transform: "scale(1.2)" },
+            rise: {
+              "0%": { opacity: "0", transform: "translateY(14px)" },
+              "100%": { opacity: "1", transform: "translateY(0)" },
             },
           },
           animation: {
-            float: "float 6s ease-in-out infinite",
-            twinkle: "twinkle 2.6s ease-in-out infinite",
+            float: "float 7s ease-in-out infinite",
+            rise: "rise .7s ease-out both",
           },
         },
       },
@@ -51,106 +50,105 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Pacifico&family=Nunito:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Pacifico&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* Chispitas de dona repetidas (patrón SVG, sin imágenes externas) */
+    .sprinkles {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cg stroke-linecap='round' stroke-width='6'%3E%3Cpath d='M30 40l14 -6' stroke='%23f4b8c8'/%3E%3Cpath d='M150 28l6 14' stroke='%23ffd97a'/%3E%3Cpath d='M205 90l14 5' stroke='%23b1c8ea'/%3E%3Cpath d='M70 120l12 -10' stroke='%23ffd97a'/%3E%3Cpath d='M170 170l-12 -8' stroke='%23f4b8c8'/%3E%3Cpath d='M20 195l8 12' stroke='%23b1c8ea'/%3E%3Cpath d='M110 215l14 3' stroke='%23f4b8c8'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 240px 240px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-float, .animate-rise { animation: none !important; }
+    }
+  </style>
 </head>
 
-<!--
-  CAMBIOS CLAVE PARA MÓVIL:
-  - overflow-x-hidden (antes overflow-hidden) → permite el scroll vertical.
-  - Sin flex en el body: el centrado lo hace un wrapper con min-h-[100dvh] + py.
-  - El body ya NO recorta el contenido: si la tarjeta es más alta que la pantalla, se puede deslizar.
--->
-<body class="relative min-h-screen min-h-[100dvh] overflow-x-hidden bg-crema font-body antialiased text-chocolate selection:bg-rosaClaro selection:text-chocolate">
+<body class="min-h-[100dvh] overflow-x-hidden bg-crema font-body text-chocolate antialiased selection:bg-rosaClaro selection:text-chocolate">
 
-  <!-- ===== FONDO: logo disimulado (fijo, no afecta al scroll) ===== -->
-  <div class="pointer-events-none fixed inset-0 z-0" aria-hidden="true">
-    <div class="absolute inset-0 bg-center bg-no-repeat opacity-[0.40] blur-[2px] mix-blend-multiply
-                [-webkit-mask-image:radial-gradient(circle,black_30%,transparent_68%)]
-                [mask-image:radial-gradient(circle,black_30%,transparent_68%)]"
-            style="background-image:url('{% static 'img/logo.png' %}'); background-size:min(1200px,160vw) auto;">
-    </div>
-    <div class="absolute -top-32 -left-32 h-72 w-72 rounded-full bg-rosa/35 blur-3xl sm:h-96 sm:w-96"></div>
-    <div class="absolute -bottom-32 -right-32 h-72 w-72 rounded-full bg-mantequilla/50 blur-3xl sm:h-96 sm:w-96"></div>
-    <div class="absolute top-1/3 -right-24 h-56 w-56 rounded-full bg-azul/30 blur-3xl sm:h-72 sm:w-72"></div>
+  <!-- ===== FONDO: degradado + donas + chispitas (sin logo difuminado) ===== -->
+  <div class="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true"
+       style="background:
+         radial-gradient(60rem 40rem at 0% 0%, rgba(244,184,200,.55), transparent 60%),
+         radial-gradient(50rem 36rem at 100% 100%, rgba(255,217,122,.65), transparent 60%),
+         radial-gradient(40rem 30rem at 100% 0%, rgba(177,200,234,.50), transparent 60%),
+         #fdf8e7;">
+
+    <div class="sprinkles absolute inset-0 opacity-25"></div>
+
+    <!-- Donas decorativas (solo dos) -->
+    <div class="absolute -left-24 top-[12%] h-72 w-72 rounded-full border-[44px] border-rosa/60 sm:h-96 sm:w-96 sm:border-[56px] animate-float" style="--r:0deg"></div>
+    <div class="absolute -right-20 bottom-[8%] h-64 w-64 rounded-full border-[40px] border-mantequilla/80 sm:h-80 sm:w-80 sm:border-[50px] animate-float" style="--r:0deg; animation-delay:-3s"></div>
+
+    <!-- Fresas, ponqués y croissant (emojis, igual que en el home) -->
+    <span class="absolute right-[6%] top-[7%] select-none text-4xl opacity-60 sm:right-[8%] sm:top-[10%] sm:text-6xl animate-float" style="--r:12deg; animation-delay:-2s">🧁</span>
+    <span class="absolute bottom-[6%] left-[6%] select-none text-4xl opacity-60 sm:bottom-[9%] sm:left-[8%] sm:text-6xl animate-float" style="--r:-6deg; animation-delay:-4s">🧁</span>
+    <span class="absolute bottom-[7%] right-[7%] select-none text-3xl opacity-60 sm:bottom-[10%] sm:right-[9%] sm:text-5xl animate-float" style="--r:18deg; animation-delay:-1s">🍓</span>
+    <span class="absolute left-[44%] top-[4%] hidden select-none text-4xl opacity-50 lg:block animate-float" style="--r:20deg; animation-delay:-5s">🥐</span>
   </div>
 
-  <!-- ===== Chispitas de dona + estrellas (ocultas parcialmente en móvil) ===== -->
-  <div class="pointer-events-none fixed inset-0 z-0 hidden sm:block" aria-hidden="true">
-    <span class="absolute top-[14%] left-[10%] h-1.5 w-5 rounded-full bg-rosa animate-float" style="--r:35deg"></span>
-    <span class="absolute top-[26%] right-[12%] h-1.5 w-5 rounded-full bg-mantequilla animate-float" style="--r:-30deg; animation-delay:-2s"></span>
-    <span class="absolute bottom-[22%] left-[14%] h-1.5 w-5 rounded-full bg-azul animate-float" style="--r:70deg; animation-delay:-4s"></span>
-    <span class="absolute bottom-[12%] right-[18%] h-1.5 w-5 rounded-full bg-rosa animate-float" style="--r:-60deg; animation-delay:-1s"></span>
-    <span class="absolute top-[48%] left-[5%] h-1.5 w-4 rounded-full bg-mantequilla animate-float" style="--r:10deg; animation-delay:-3s"></span>
-    <span class="absolute top-[8%] right-[30%] h-1.5 w-4 rounded-full bg-azul animate-float" style="--r:-15deg; animation-delay:-5s"></span>
+  <!-- ===== CONTENIDO ===== -->
+  <div class="relative z-10 mx-auto grid min-h-[100dvh] w-full max-w-7xl items-center gap-8 px-4 py-10 sm:px-8 lg:grid-cols-2 lg:gap-12 lg:px-12">
 
-    <span class="absolute top-20 left-[18%] text-3xl text-mantequilla animate-twinkle">✦</span>
-    <span class="absolute bottom-24 right-[10%] text-2xl text-rosa animate-twinkle" style="animation-delay:-1s">✦</span>
-    <span class="absolute top-[40%] right-[6%] text-xl text-azul animate-twinkle" style="animation-delay:-2s">✦</span>
-    <span class="absolute bottom-[30%] left-[8%] text-xl text-rosa animate-twinkle" style="animation-delay:-.5s">✦</span>
-  </div>
-
-  <!-- ===== WRAPPER CON SCROLL NATURAL ===== -->
-  <div class="relative z-10 flex min-h-screen min-h-[100dvh] w-full flex-col items-center justify-center
-              px-4 pb-14 pt-24 sm:px-6 sm:py-20">
-
-    <!-- Tarjeta -->
-    <div class="relative w-full max-w-md">
-
-      <!-- Osito del logo asomando (tamaño responsive) -->
-      <div class="absolute -top-12 left-1/2 z-20 h-24 w-24 -translate-x-1/2 overflow-hidden rounded-full
-                  bg-crema ring-4 ring-white shadow-lift sm:-top-14 sm:h-28 sm:w-28">
-        <img src="{% static 'img/logo.png' %}" alt="Logo SARALU"
-             class="absolute max-w-none w-[246px] left-[-21px] top-[-72px]
-                    sm:w-[287px] sm:left-[-25px] sm:top-[-84px]" />
+    <!-- ===== PANEL DE MARCA (solo escritorio) ===== -->
+    <section class="hidden animate-rise flex-col items-center text-center lg:flex">
+      <div class="h-56 w-56 overflow-hidden rounded-full bg-crema shadow-lift ring-[10px] ring-white/80 xl:h-64 xl:w-64 3xl:h-80 3xl:w-80">
+        <img src="{% static 'img/logo.png' %}" alt="Logo SARALU" class="h-full w-full object-cover object-center" />
       </div>
 
-      <main class="relative rounded-[2rem] bg-white/65 px-5 pb-8 pt-16 shadow-lift ring-1 ring-white/80 backdrop-blur-xl
-                   outline outline-2 outline-dashed outline-rosa/60 outline-offset-[-12px]
-                   sm:rounded-[2.5rem] sm:px-10 sm:pb-9 sm:pt-20 sm:outline-offset-[-14px]">
+      <h2 class="mt-8 font-display text-4xl font-semibold leading-tight text-chocolate xl:text-5xl 3xl:text-6xl">
+        Repostería artesanal,<br />hecha con cariño
+      </h2>
+      <p class="mt-3 font-script text-2xl text-rosa xl:text-3xl">¡Qué gusto verte por aquí!</p>
+
+      <ul class="mt-8 flex flex-wrap justify-center gap-3 text-sm font-bold text-chocolate">
+        <li class="rounded-full bg-white/70 px-4 py-2 shadow-soft backdrop-blur-sm">🍩 Frescos cada día</li>
+        <li class="rounded-full bg-white/70 px-4 py-2 shadow-soft backdrop-blur-sm">🎂 Pedidos a tu gusto</li>
+        <li class="rounded-full bg-white/70 px-4 py-2 shadow-soft backdrop-blur-sm">💛 Ingredientes de calidad</li>
+      </ul>
+    </section>
+
+    <!-- ===== TARJETA DE LOGIN ===== -->
+    <div class="flex animate-rise justify-center" style="animation-delay:.1s">
+      <main class="relative w-full max-w-md rounded-[2rem] bg-white/65 p-6 shadow-glass ring-1 ring-white/80 backdrop-blur-xl backdrop-saturate-150 sm:rounded-[2.5rem] sm:p-9 xl:max-w-lg">
+
+        <!-- Logo compacto (solo móvil / tablet) -->
+        <div class="mx-auto -mt-14 mb-4 h-20 w-20 overflow-hidden rounded-full bg-crema shadow-lift ring-4 ring-white sm:-mt-16 sm:h-24 sm:w-24 lg:hidden">
+          <img src="{% static 'img/logo.png' %}" alt="Logo SARALU" class="h-full w-full object-cover object-center" />
+        </div>
 
         <!-- Título -->
-        <div class="mb-7 text-center sm:mb-8">
-          <div class="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 shadow-soft sm:px-4 sm:py-2">
-            <span class="h-2 w-2 rounded-full bg-mantequilla"></span>
-            <span class="text-[9px] font-bold uppercase tracking-widest2 text-cafe sm:text-xs">
-              Repostería artesanal
-            </span>
-          </div>
-
-          <h1 class="mt-4 font-display text-3xl font-semibold leading-[1.1] tracking-tight text-chocolate
-                     sm:mt-5 sm:text-4xl md:text-5xl">
-            Te da la<br />
-            <span class="font-script mt-1 inline-block pb-2 text-4xl leading-[1.3] text-rosa
-                         sm:mt-2 sm:text-5xl md:text-6xl">
-              bienvenida
-            </span>
+        <div class="mb-6 text-center">
+          <h1 class="font-display text-2xl font-semibold leading-tight text-chocolate sm:text-3xl">
+            Te damos la
+            <span class="mt-1 block font-script text-3xl leading-[1.4] text-rosa [text-shadow:0_1px_0_rgba(255,255,255,.8)] sm:text-4xl">bienvenida</span>
           </h1>
-          <p class="mt-1 text-sm text-cafe">Ingresa para endulzar tu día.</p>
+          <p class="mt-1 text-sm font-semibold text-cafe sm:text-base">Ingresa para endulzar tu día.</p>
         </div>
 
         <!-- Errores de Django -->
         {% if form.errors %}
-        <div class="mb-5 rounded-2xl bg-rosaClaro px-4 py-3 text-center text-sm font-bold text-chocolate">
-          Usuario o contraseña incorrectos.
+        <div role="alert" class="mb-4 rounded-2xl bg-rosaClaro px-4 py-2.5 text-center text-sm font-bold text-chocolate ring-1 ring-rosa/60">
+          Usuario o contraseña incorrectos. Revisa los datos e inténtalo de nuevo.
         </div>
         {% endif %}
 
-        <form action="{% url 'login' %}" method="post" class="space-y-5">
+        <form action="{% url 'login' %}" method="post" class="space-y-4">
           {% csrf_token %}
 
           <!-- Usuario -->
           <div>
-            <label for="username" class="mb-1.5 ml-4 block text-[11px] font-bold uppercase tracking-widest2 text-cafe">Nombre</label>
+            <label for="username" class="mb-1.5 ml-4 block text-sm font-bold text-chocolate">Nombre de usuario</label>
             <div class="group relative">
-              <svg class="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-cafe/50 transition-colors group-focus-within:text-rosa"
-                   fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+              <svg class="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-cafe/70 transition-colors group-focus-within:text-chocolate"
+                   fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
               </svg>
               <input
                 type="text"
                 name="username"
                 id="username"
-                placeholder="Nombre del usuario"
+                placeholder="Tu nombre de usuario"
                 autocomplete="username"
                 autocapitalize="none"
                 autocorrect="off"
@@ -158,35 +156,43 @@
                 enterkeyhint="next"
                 autofocus
                 value="{{ form.username.value|default:'' }}"
-                class="w-full rounded-full bg-white/85 py-3.5 pl-12 pr-5 text-base text-chocolate placeholder-cafe/50
-                       shadow-soft ring-1 ring-transparent transition
-                       focus:outline-none focus:ring-2 focus:ring-rosa sm:text-sm" />
+                class="w-full rounded-full bg-white/85 py-3 pl-12 pr-5 text-base text-chocolate placeholder-cafe/60
+                       shadow-soft ring-1 ring-white transition
+                       focus:bg-white focus:outline-none focus:ring-2 focus:ring-rosa" />
             </div>
           </div>
 
           <!-- Contraseña -->
           <div>
-            <label for="password" class="mb-1.5 ml-4 block text-[11px] font-bold uppercase tracking-widest2 text-cafe">Contraseña</label>
+            <label for="password" class="mb-1.5 ml-4 block text-sm font-bold text-chocolate">Contraseña</label>
             <div class="group relative">
-              <svg class="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-cafe/50 transition-colors group-focus-within:text-rosa"
-                   fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+              <svg class="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-cafe/70 transition-colors group-focus-within:text-chocolate"
+                   fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
               </svg>
               <input
                 type="password"
                 name="password"
                 id="password"
-                placeholder="Ingrese su contraseña"
+                placeholder="Ingresa tu contraseña"
                 autocomplete="current-password"
                 enterkeyhint="go"
                 required
-                class="w-full rounded-full bg-white/85 py-3.5 pl-12 pr-5 text-base text-chocolate placeholder-cafe/50
-                       shadow-soft ring-1 ring-transparent transition
-                       focus:outline-none focus:ring-2 focus:ring-rosa sm:text-sm" />
+                class="w-full rounded-full bg-white/85 py-3 pl-12 pr-12 text-base text-chocolate placeholder-cafe/60
+                       shadow-soft ring-1 ring-white transition
+                       focus:bg-white focus:outline-none focus:ring-2 focus:ring-rosa" />
+              <!-- Mostrar / ocultar contraseña -->
+              <button type="button" id="togglePwd" aria-label="Mostrar contraseña"
+                      class="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-1.5 text-cafe/70 transition-colors hover:text-chocolate focus:outline-none focus-visible:ring-2 focus-visible:ring-rosa">
+                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+              </button>
             </div>
 
             <div class="mt-2 text-right">
-              <a href="{% url 'password_reset' %}" class="text-xs font-bold text-cafe transition-colors hover:text-chocolate">
+              <a href="{% url 'password_reset' %}" class="text-sm font-bold text-cafe transition-colors hover:text-chocolate">
                 ¿Olvidaste tu contraseña?
               </a>
             </div>
@@ -194,29 +200,43 @@
 
           <button
             type="submit"
-            class="group inline-flex w-full items-center justify-center gap-3 rounded-full bg-chocolate px-7 py-3.5 text-sm font-bold text-mantequilla
-                   shadow-soft transition-all hover:-translate-y-1 hover:bg-cafe active:scale-[0.98]">
+            class="group inline-flex w-full items-center justify-center gap-3 rounded-full bg-chocolate px-7 py-3.5 text-base font-bold text-mantequilla
+                   shadow-soft transition-all hover:-translate-y-0.5 hover:bg-cafe focus:outline-none focus-visible:ring-4 focus-visible:ring-rosa/60 active:scale-[0.98]">
             Ingresar
-            <svg class="h-4 w-4 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            <svg class="h-4 w-4 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </button>
 
-          <p class="text-center text-sm text-cafe">
+          <p class="text-center text-sm text-chocolate sm:text-base">
             ¿No tienes cuenta?
             <a href="{% url 'register' %}"
-               class="font-bold text-chocolate underline decoration-rosa decoration-2 underline-offset-4 transition-colors hover:text-cafe">
+               class="font-bold underline decoration-rosa decoration-2 underline-offset-4 transition-colors hover:text-cafe">
               Regístrate
             </a>
           </p>
         </form>
 
-        <div class="mt-6 text-center">
+        <div class="mt-5 text-center">
           <a href="{% url 'home' %}"
-             class="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest2 text-cafe/70 transition-colors hover:text-chocolate">
+             class="inline-flex items-center gap-2 text-sm font-bold text-cafe transition-colors hover:text-chocolate">
             <span aria-hidden="true">←</span> Volver al inicio
           </a>
         </div>
       </main>
     </div>
   </div>
+
+  <script>
+    // Mostrar / ocultar contraseña
+    (function () {
+      var btn = document.getElementById('togglePwd');
+      var input = document.getElementById('password');
+      if (!btn || !input) return;
+      btn.addEventListener('click', function () {
+        var show = input.type === 'password';
+        input.type = show ? 'text' : 'password';
+        btn.setAttribute('aria-label', show ? 'Ocultar contraseña' : 'Mostrar contraseña');
+      });
+    })();
+  </script>
 </body>
 </html>

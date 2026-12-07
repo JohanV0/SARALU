@@ -5,183 +5,327 @@
 
 {% block content %}
 
-{# ============================================================ #}
-{# REGISTRAR PRODUCTO — misma estética que el home              #}
-{# ============================================================ #}
 <section id="nuevo-producto"
-         class="relative py-20 lg:py-24 3xl:py-32 mx-4 lg:mx-8 my-8 rounded-[2rem] lg:rounded-[3rem] overflow-hidden">
-  <div class="absolute inset-0 bg-rosaClaro/45 rounded-[2rem] lg:rounded-[3rem]"></div>
-  <span class="absolute top-10 left-10 text-mantequilla text-3xl animate-pulse z-10">✦</span>
-  <span class="absolute bottom-20 right-10 text-rosa text-2xl animate-bounce z-10">✦</span>
-  <span class="absolute top-1/3 right-1/4 text-azul text-xl z-10">✦</span>
-  <span class="absolute bottom-1/4 left-1/3 text-chocolate/30 text-lg z-10">✦</span>
+         class="relative py-10 sm:py-14 lg:py-20 mx-3 sm:mx-4 lg:mx-8 my-4 sm:my-6 rounded-[1.5rem] sm:rounded-[2rem] lg:rounded-[3rem]">
 
-  <div class="relative mx-auto w-full max-w-[1100px] px-6 lg:px-10">
+  {# ---------- FONDO DECORATIVO ---------- #}
+  <div class="absolute inset-0 rounded-[1.5rem] sm:rounded-[2rem] lg:rounded-[3rem] overflow-hidden pointer-events-none">
+    <div class="absolute inset-0 bg-gradient-to-br from-rosaClaro/55 via-mantequilla/25 to-rosaClaro/40"></div>
+    <span class="hidden sm:block absolute top-8 left-8 text-mantequilla text-2xl animate-pulse">✦</span>
+    <span class="hidden sm:block absolute bottom-10 right-8 text-rosa text-xl animate-bounce">✦</span>
+  </div>
+
+  <div class="relative mx-auto w-full max-w-[1240px] px-3 sm:px-6 lg:px-8">
 
     {# ---------- ENCABEZADO ---------- #}
-    <div class="flex flex-col items-center text-center mb-10 lg:mb-14">
-      <span class="inline-flex items-center gap-2 text-[10px] lg:text-xs font-bold uppercase tracking-widest2 text-cafe">
-        <span class="h-2 w-2 rounded-full bg-mantequilla"></span>
-        Catálogo
-      </span>
-      <h1 class="font-display mt-3 text-4xl md:text-5xl lg:text-6xl 3xl:text-7xl font-semibold tracking-tight text-chocolate">
+    <div class="mb-6 sm:mb-8">
+      <a href="{% url 'lista_productos' %}"
+         class="group inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest2 text-cafe hover:text-chocolate transition-colors mb-2">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3 transition-transform group-hover:-translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M15 19l-7-7 7-7" />
+        </svg>
+        Volver a la lista
+      </a>
+      <h1 class="font-display text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-semibold tracking-tight text-chocolate leading-tight">
         Registrar <span class="font-script text-rosa">producto</span>
       </h1>
-      <p class="mt-3 max-w-2xl mx-auto text-sm lg:text-base text-cafe">
-        Completa los datos del postre o torta que quieres publicar en el catálogo.
+      <p class="mt-1 text-xs sm:text-sm text-cafe">
+        Completa los datos del producto para publicarlo en el catálogo.
       </p>
     </div>
 
     {# ---------- MENSAJES FLASH ---------- #}
     {% if messages %}
-      <div class="mb-8 space-y-3 max-w-3xl mx-auto">
+      <div class="mb-5 sm:mb-6 space-y-2">
         {% for message in messages %}
-          <div class="flex items-center gap-3 p-4 rounded-[1.35rem] shadow-soft ring-1 bg-mantequilla/60 text-chocolate ring-mantequilla">
-            <span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-chocolate text-mantequilla text-sm font-display font-bold">✓</span>
-            <p class="font-semibold text-sm lg:text-base">{{ message }}</p>
+          <div class="flex items-center gap-3 p-3 rounded-[1.2rem] shadow-soft ring-1 bg-mantequilla/60 text-chocolate ring-mantequilla">
+            <span class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-chocolate text-mantequilla text-xs font-display font-bold">✓</span>
+            <p class="font-semibold text-xs sm:text-sm">{{ message }}</p>
           </div>
         {% endfor %}
       </div>
     {% endif %}
 
-    {# ---------- FORMULARIO ---------- #}
-    <form method="post" enctype="multipart/form-data" 
-          class="rounded-[1.7rem] lg:rounded-[2rem] 3xl:rounded-[2.5rem] bg-crema p-6 md:p-8 lg:p-10 shadow-soft hover:shadow-lift transition-all space-y-7">
-      {% csrf_token %}
+    {# ---------- GRID: FORM + VISTA PREVIA ---------- #}
+    <div class="grid lg:grid-cols-[1fr_340px] xl:grid-cols-[1fr_380px] gap-5 sm:gap-6 lg:gap-8 items-start">
 
-      {# Nombre #}
-      <div>
-        <label for="nombre" class="block text-[10px] lg:text-xs font-bold uppercase tracking-widest2 text-cafe mb-2 flex items-center gap-2">
-          <span class="h-1.5 w-1.5 rounded-full bg-mantequilla"></span>
-          Nombre del producto <span class="text-rosa text-base leading-none">*</span>
-        </label>
-        <input type="text" name="nombre" id="nombre" required
-               placeholder="Ej. Torta de chocolate"
-               class="w-full rounded-[1rem] border-2 border-mantequilla/60 bg-white px-4 py-3.5 text-chocolate font-semibold shadow-soft placeholder-cafe/40 focus:outline-none focus:border-chocolate focus:ring-2 focus:ring-mantequilla transition-all" />
-      </div>
+      {# ========== FORMULARIO ========== #}
+      <form method="post" enctype="multipart/form-data"
+            class="rounded-[1.5rem] sm:rounded-[1.7rem] lg:rounded-[2rem] bg-crema p-4 sm:p-5 md:p-7 lg:p-8 shadow-soft space-y-4 sm:space-y-5">
+        {% csrf_token %}
 
-      {# Descripción #}
-      <div>
-        <label for="descripcion" class="block text-[10px] lg:text-xs font-bold uppercase tracking-widest2 text-cafe mb-2 flex items-center gap-2">
-          <span class="h-1.5 w-1.5 rounded-full bg-azul"></span>
-          Descripción <span class="text-rosa text-base leading-none">*</span>
-        </label>
-        <textarea name="descripcion" id="descripcion" rows="3" required
-                  placeholder="Ingredientes, sabor, presentación…"
-                  class="w-full rounded-[1rem] border-2 border-mantequilla/60 bg-white px-4 py-3.5 text-chocolate font-semibold shadow-soft placeholder-cafe/40 focus:outline-none focus:border-chocolate focus:ring-2 focus:ring-mantequilla transition-all min-h-[120px] resize-y"></textarea>
-      </div>
-
-      {# Precio y Categoría #}
-      <div class="grid md:grid-cols-2 gap-6">
-        <div>
-          <label for="precio" class="block text-[10px] lg:text-xs font-bold uppercase tracking-widest2 text-cafe mb-2 flex items-center gap-2">
-            <span class="h-1.5 w-1.5 rounded-full bg-rosa"></span>
-            Precio (COP) <span class="text-rosa text-base leading-none">*</span>
-          </label>
-          <div class="relative">
-            <span class="absolute inset-y-0 left-4 flex items-center text-chocolate/50 font-bold text-lg">$</span>
-            <input type="number" name="precio" id="precio" step="1" min="1" required
-                   placeholder="Ej: 25000"
-                   class="w-full rounded-[1rem] border-2 border-mantequilla/60 bg-white pl-9 pr-4 py-3.5 text-chocolate font-semibold shadow-soft placeholder-cafe/40 focus:outline-none focus:border-chocolate focus:ring-2 focus:ring-mantequilla transition-all" />
+        {# FILA 1: Nombre + Categoría #}
+        <div class="grid md:grid-cols-3 gap-4">
+          <div class="md:col-span-2">
+            <label for="nombre" class="block text-[10px] font-bold uppercase tracking-widest2 text-cafe mb-1.5">
+              Nombre del producto <span class="text-rosa">*</span>
+            </label>
+            <input type="text" name="nombre" id="nombre" required
+                   value="{{ request.POST.nombre }}"
+                   placeholder="Ej. Torta de chocolate"
+                   class="w-full rounded-[0.9rem] border-2 border-mantequilla/60 bg-white px-4 py-3 sm:py-2.5 text-base sm:text-sm text-chocolate font-semibold placeholder-cafe/40 focus:outline-none focus:border-chocolate focus:ring-2 focus:ring-mantequilla/70 transition-all" />
           </div>
-          <p class="mt-2 text-xs text-cafe/70">En pesos colombianos, sin puntos ni decimales.</p>
-        </div>
-
-        <div>
-          <label for="categoria" class="block text-[10px] lg:text-xs font-bold uppercase tracking-widest2 text-cafe mb-2 flex items-center gap-2">
-            <span class="h-1.5 w-1.5 rounded-full bg-azul"></span>
-            Categoría <span class="text-rosa text-base leading-none">*</span>
-          </label>
-          <div class="relative">
-            <select name="categoria" id="categoria" required
-                    class="w-full appearance-none rounded-[1rem] border-2 border-mantequilla/60 bg-white px-4 py-3.5 text-chocolate font-semibold shadow-soft focus:outline-none focus:border-chocolate focus:ring-2 focus:ring-mantequilla transition-all pr-10 cursor-pointer">
-              <option value="" disabled selected>Selecciona una categoría...</option>
-              {% for c in categorias %}
-                <option value="{{ c.id }}">{{ c.get_categoria_display|default:c.categoria }}</option>
-              {% endfor %}
-            </select>
-            <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-chocolate/60">
-              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M6 9l6 6 6-6"/>
-              </svg>
+          <div>
+            <label for="categoria" class="block text-[10px] font-bold uppercase tracking-widest2 text-cafe mb-1.5">
+              Categoría <span class="text-rosa">*</span>
+            </label>
+            <div class="relative">
+              <select name="categoria" id="categoria" required
+                      class="w-full appearance-none rounded-[0.9rem] border-2 border-mantequilla/60 bg-white px-4 py-3 sm:py-2.5 pr-9 text-base sm:text-sm text-chocolate font-semibold focus:outline-none focus:border-chocolate focus:ring-2 focus:ring-mantequilla/70 transition-all cursor-pointer">
+                <option value="" disabled {% if not request.POST.categoria %}selected{% endif %}>Elegir…</option>
+                {% for c in categorias %}
+                  <option value="{{ c.id }}" {% if request.POST.categoria == c.id|stringformat:"s" %}selected{% endif %}>{{ c.get_categoria_display|default:c.categoria }}</option>
+                {% endfor %}
+              </select>
+              <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-chocolate/60">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 9l6 6 6-6"/>
+                </svg>
+              </div>
             </div>
           </div>
         </div>
-      </div>
 
-      {# Stock y Porciones #}
-      <div class="grid md:grid-cols-2 gap-6">
+        {# FILA 2: Descripción #}
         <div>
-          <label for="stock" class="block text-[10px] lg:text-xs font-bold uppercase tracking-widest2 text-cafe mb-2 flex items-center gap-2">
-            <span class="h-1.5 w-1.5 rounded-full bg-mantequilla"></span>
-            Stock (unidades disponibles)
-          </label>
-          <input type="number" name="stock" id="stock" min="0" value="10"
-                 class="w-full rounded-[1rem] border-2 border-mantequilla/60 bg-white px-4 py-3.5 text-chocolate font-semibold shadow-soft focus:outline-none focus:border-chocolate focus:ring-2 focus:ring-mantequilla transition-all" />
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <label for="descripcion" class="block text-[10px] font-bold uppercase tracking-widest2 text-cafe">
+              Descripción <span class="text-rosa">*</span>
+            </label>
+            <span id="desc-counter" class="shrink-0 text-[10px] font-bold text-cafe/60 tabular-nums">0 / 500</span>
+          </div>
+          <textarea name="descripcion" id="descripcion" rows="2" required maxlength="500"
+                    placeholder="Ingredientes, sabor, presentación…"
+                    class="w-full rounded-[0.9rem] border-2 border-mantequilla/60 bg-white px-4 py-3 sm:py-2.5 text-base sm:text-sm text-chocolate font-semibold placeholder-cafe/40 focus:outline-none focus:border-chocolate focus:ring-2 focus:ring-mantequilla/70 transition-all resize-y min-h-[72px] sm:min-h-[68px]">{{ request.POST.descripcion }}</textarea>
         </div>
 
+        {# FILA 3: Precio + Stock + Porciones #}
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">
+          <div class="col-span-2 sm:col-span-1">
+            <label for="precio" class="block text-[10px] font-bold uppercase tracking-widest2 text-cafe mb-1.5">
+              Precio (COP) <span class="text-rosa">*</span>
+            </label>
+            <div class="relative">
+              <span class="absolute inset-y-0 left-3 flex items-center text-chocolate/50 font-bold pointer-events-none">$</span>
+              <input type="number" name="precio" id="precio" step="1" min="1" required
+                     value="{{ request.POST.precio }}"
+                     placeholder="25000"
+                     class="w-full rounded-[0.9rem] border-2 border-mantequilla/60 bg-white pl-7 pr-3 py-3 sm:py-2.5 text-base sm:text-sm text-chocolate font-semibold placeholder-cafe/40 focus:outline-none focus:border-chocolate focus:ring-2 focus:ring-mantequilla/70 transition-all tabular-nums" />
+            </div>
+          </div>
+          <div>
+            <label for="stock" class="block text-[10px] font-bold uppercase tracking-widest2 text-cafe mb-1.5">
+              Stock
+            </label>
+            <input type="number" name="stock" id="stock" min="0"
+                   value="{% if request.method == 'POST' %}{{ request.POST.stock }}{% else %}10{% endif %}"
+                   class="w-full rounded-[0.9rem] border-2 border-mantequilla/60 bg-white px-3 py-3 sm:py-2.5 text-base sm:text-sm text-chocolate font-semibold focus:outline-none focus:border-chocolate focus:ring-2 focus:ring-mantequilla/70 transition-all tabular-nums" />
+          </div>
+          <div>
+            <label for="porciones" class="block text-[10px] font-bold uppercase tracking-widest2 text-cafe mb-1.5">
+              Porciones
+            </label>
+            <input type="number" name="porciones" id="porciones" min="1"
+                   value="{% if request.method == 'POST' %}{{ request.POST.porciones }}{% else %}1{% endif %}"
+                   class="w-full rounded-[0.9rem] border-2 border-mantequilla/60 bg-white px-3 py-3 sm:py-2.5 text-base sm:text-sm text-chocolate font-semibold focus:outline-none focus:border-chocolate focus:ring-2 focus:ring-mantequilla/70 transition-all tabular-nums" />
+          </div>
+        </div>
+
+        {# FILA 4: Imagen #}
         <div>
-          <label for="porciones" class="block text-[10px] lg:text-xs font-bold uppercase tracking-widest2 text-cafe mb-2 flex items-center gap-2">
-            <span class="h-1.5 w-1.5 rounded-full bg-azul"></span>
-            Porciones por unidad
+          <label for="imagen" class="block text-[10px] font-bold uppercase tracking-widest2 text-cafe mb-1.5">
+            Imagen principal
           </label>
-          <input type="number" name="porciones" id="porciones" min="1" value="1"
-                 class="w-full rounded-[1rem] border-2 border-mantequilla/60 bg-white px-4 py-3.5 text-chocolate font-semibold shadow-soft focus:outline-none focus:border-chocolate focus:ring-2 focus:ring-mantequilla transition-all" />
-        </div>
-      </div>
-
-      {# Imagen #}
-      <div>
-        <label for="imagen" class="block text-[10px] lg:text-xs font-bold uppercase tracking-widest2 text-cafe mb-2 flex items-center gap-2">
-          <span class="h-1.5 w-1.5 rounded-full bg-rosa"></span>
-          Imagen principal
-        </label>
-        <input type="file" name="imagen" id="imagen" accept="image/*"
-               class="block w-full text-sm text-cafe cursor-pointer file:mr-4 file:rounded-full file:border-0 file:bg-chocolate file:px-6 file:py-3 file:text-sm file:font-bold file:text-mantequilla hover:file:bg-cafe file:cursor-pointer file:transition-colors bg-white rounded-[1rem] border-2 border-mantequilla/60 p-2 shadow-soft" />
-      </div>
-
-      {# Etiquetas #}
-      <div>
-        <p class="block text-[10px] lg:text-xs font-bold uppercase tracking-widest2 text-cafe mb-3 flex items-center gap-2">
-          <span class="h-1.5 w-1.5 rounded-full bg-mantequilla"></span>
-          Etiquetas del producto
-        </p>
-        <div class="grid sm:grid-cols-3 gap-3">
-          <label class="flex items-center gap-3 rounded-[1rem] border-2 border-mantequilla/40 bg-white px-4 py-3.5 cursor-pointer hover:bg-mantequilla/10 transition-colors shadow-sm">
-            <input type="checkbox" name="destacado" class="h-5 w-5 rounded border-chocolate/30 accent-chocolate cursor-pointer" />
-            <span class="text-sm font-bold text-chocolate">Destacado</span>
-          </label>
-          <label class="flex items-center gap-3 rounded-[1rem] border-2 border-mantequilla/40 bg-white px-4 py-3.5 cursor-pointer hover:bg-mantequilla/10 transition-colors shadow-sm">
-            <input type="checkbox" name="mas_vendido" class="h-5 w-5 rounded border-chocolate/30 accent-chocolate cursor-pointer" />
-            <span class="text-sm font-bold text-chocolate">Más vendido</span>
-          </label>
-          <label class="flex items-center gap-3 rounded-[1rem] border-2 border-mantequilla/40 bg-white px-4 py-3.5 cursor-pointer hover:bg-mantequilla/10 transition-colors shadow-sm">
-            <input type="checkbox" name="nuevo" class="h-5 w-5 rounded border-chocolate/30 text-chocolate focus:ring-chocolate" />
-            <span class="text-sm font-semibold">Nuevo</span>
+          <label for="imagen"
+                 class="group flex items-center gap-3 sm:gap-4 w-full rounded-[0.9rem] border-2 border-dashed border-mantequilla/80 bg-white p-2.5 sm:p-3 hover:bg-mantequilla/5 hover:border-chocolate/40 transition-all cursor-pointer">
+            <div class="relative h-12 w-12 sm:h-16 sm:w-16 shrink-0 rounded-[0.7rem] bg-rosaClaro overflow-hidden flex items-center justify-center">
+              <div id="image-preview-placeholder" class="text-chocolate/40">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 sm:h-7 sm:w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 16l4.586-4.586a2 2 0 0 1 2.828 0L16 16m-2-2l1.586-1.586a2 2 0 0 1 2.828 0L20 14M6 20h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2z" />
+                </svg>
+              </div>
+              <img id="upload-preview" alt="" class="hidden absolute inset-0 h-full w-full object-cover" />
+            </div>
+            <div class="flex-1 min-w-0">
+              <p class="text-xs sm:text-sm font-bold text-chocolate">Subir imagen</p>
+              <p class="text-[10px] sm:text-[11px] text-cafe/70 truncate">PNG, JPG o WEBP · máx. 5 MB</p>
+            </div>
+            <div class="shrink-0 grid h-8 w-8 sm:h-9 sm:w-9 place-items-center rounded-full bg-mantequilla text-chocolate group-hover:scale-110 transition-transform">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 4v16m8-8H4" />
+              </svg>
+            </div>
+            <input type="file" name="imagen" id="imagen" accept="image/*" class="sr-only" />
           </label>
         </div>
-      </div>
 
-      {# Botones #}
-      <div class="flex flex-col sm:flex-row gap-3 pt-7 border-t border-chocolate/10">
-        <button type="submit"
-                class="group w-full sm:w-auto inline-flex items-center justify-center gap-3 rounded-full bg-chocolate px-8 py-4 text-sm lg:text-base font-bold text-mantequilla shadow-soft hover:bg-cafe hover:-translate-y-1 transition-all">
-          <span class="grid h-6 w-6 lg:h-7 lg:w-7 place-items-center rounded-full bg-mantequilla text-chocolate">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M5 13l4 4L19 7" />
-            </svg>
-          </span>
-          Guardar producto
-        </button>
-        <a href="{% url 'catalogo' %}"
-           class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full border-2 border-chocolate/20 bg-crema px-8 py-4 text-sm lg:text-base font-bold text-chocolate hover:bg-chocolate/5 hover:-translate-y-1 transition-all">
-          Cancelar
-        </a>
-      </div>
+        {# FILA 5: Etiquetas #}
+        <div>
+          <p class="block text-[10px] font-bold uppercase tracking-widest2 text-cafe mb-1.5">Etiquetas</p>
+          <div class="flex flex-wrap gap-2">
+            <label class="inline-flex items-center gap-2 rounded-full border-2 border-mantequilla/50 bg-white px-3 sm:px-3.5 py-1.5 cursor-pointer hover:bg-mantequilla/10 hover:border-mantequilla transition-all text-xs font-bold text-chocolate">
+              <input type="checkbox" name="destacado"
+                     {% if request.POST.destacado %}checked{% endif %}
+                     class="h-4 w-4 rounded border-chocolate/30 accent-chocolate cursor-pointer" />
+              Destacado
+            </label>
+            <label class="inline-flex items-center gap-2 rounded-full border-2 border-mantequilla/50 bg-white px-3 sm:px-3.5 py-1.5 cursor-pointer hover:bg-mantequilla/10 hover:border-mantequilla transition-all text-xs font-bold text-chocolate">
+              <input type="checkbox" name="mas_vendido"
+                     {% if request.POST.mas_vendido %}checked{% endif %}
+                     class="h-4 w-4 rounded border-chocolate/30 accent-chocolate cursor-pointer" />
+              Más vendido
+            </label>
+            <label class="inline-flex items-center gap-2 rounded-full border-2 border-mantequilla/50 bg-white px-3 sm:px-3.5 py-1.5 cursor-pointer hover:bg-mantequilla/10 hover:border-mantequilla transition-all text-xs font-bold text-chocolate">
+              <input type="checkbox" name="nuevo"
+                     {% if request.POST.nuevo %}checked{% endif %}
+                     class="h-4 w-4 rounded border-chocolate/30 accent-chocolate cursor-pointer" />
+              Nuevo
+            </label>
+          </div>
+        </div>
 
-    </form>
+        {# FILA 6: Botones #}
+        <div class="flex flex-col sm:flex-row gap-2.5 sm:gap-3 pt-4 sm:pt-5 border-t border-chocolate/10">
+          <button type="submit"
+                  class="group w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-full bg-chocolate px-6 py-3.5 sm:py-3 text-sm font-bold text-mantequilla shadow-soft hover:bg-cafe hover:-translate-y-0.5 transition-all">
+            <span class="grid h-5 w-5 place-items-center rounded-full bg-mantequilla text-chocolate">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 13l4 4L19 7" />
+              </svg>
+            </span>
+            Guardar producto
+          </button>
+          <a href="{% url 'catalogo' %}"
+             class="w-full sm:w-auto inline-flex items-center justify-center rounded-full border-2 border-chocolate/20 bg-crema px-6 py-3.5 sm:py-3 text-sm font-bold text-chocolate hover:bg-chocolate/5 transition-all">
+            Cancelar
+          </a>
+        </div>
+      </form>
+
+      {# ========== VISTA PREVIA — solo desktop, diseño original ========== #}
+      <aside class="hidden lg:block lg:sticky lg:top-8">
+        <div class="rounded-[1.6rem] bg-white p-4 shadow-soft ring-1 ring-chocolate/10">
+          <p class="text-[10px] font-bold uppercase tracking-widest2 text-cafe mb-3 flex items-center gap-2">
+            <span class="h-1.5 w-1.5 rounded-full bg-rosa animate-pulse"></span>
+            Vista previa
+          </p>
+
+          <div class="rounded-[1.3rem] bg-crema overflow-hidden shadow-soft ring-1 ring-chocolate/5">
+            <div class="relative aspect-[4/3] bg-rosaClaro flex items-center justify-center overflow-hidden">
+              <div id="card-image-placeholder" class="text-chocolate/30">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-14 w-14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 16l4.586-4.586a2 2 0 0 1 2.828 0L16 16m-2-2l1.586-1.586a2 2 0 0 1 2.828 0L20 14M6 20h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2z" />
+                </svg>
+              </div>
+              <img id="card-preview" alt="" class="hidden absolute inset-0 h-full w-full object-cover" />
+            </div>
+            <div class="p-4 space-y-1.5">
+              <p id="card-category" class="text-[10px] font-bold uppercase tracking-widest2 text-cafe/60">Sin categoría</p>
+              <h3 id="card-name" class="font-display text-lg font-bold text-chocolate truncate">Nombre del producto</h3>
+              <p id="card-description" class="text-sm text-cafe line-clamp-2 min-h-[2.5rem]">La descripción del producto aparecerá aquí…</p>
+              <div class="pt-2 flex items-center justify-between gap-2">
+                <p id="card-price" class="font-display text-2xl font-bold text-chocolate tabular-nums">$0</p>
+                <div id="card-tags" class="flex flex-wrap gap-1.5 justify-end"></div>
+              </div>
+            </div>
+          </div>
+
+          <p class="mt-3 text-[11px] text-cafe/60 text-center">
+            Así se verá tu producto en el catálogo.
+          </p>
+        </div>
+      </aside>
+
+    </div>
 
   </div>
 </section>
+
+{# ========== JS: preview en vivo ========== #}
+<script>
+(function () {
+  const nameInput  = document.getElementById('nombre');
+  const descInput  = document.getElementById('descripcion');
+  const priceInput = document.getElementById('precio');
+  const catSelect  = document.getElementById('categoria');
+  const imageInput = document.getElementById('imagen');
+
+  const cardName  = document.getElementById('card-name');
+  const cardDesc  = document.getElementById('card-description');
+  const cardPrice = document.getElementById('card-price');
+  const cardCat   = document.getElementById('card-category');
+  const cardImg   = document.getElementById('card-preview');
+  const cardTags  = document.getElementById('card-tags');
+  const cardImgPh = document.getElementById('card-image-placeholder');
+
+  const uploadPreview     = document.getElementById('upload-preview');
+  const uploadPlaceholder = document.getElementById('image-preview-placeholder');
+  const descCounter       = document.getElementById('desc-counter');
+
+  function updatePreview() {
+    cardName.textContent = nameInput.value.trim() || 'Nombre del producto';
+    cardDesc.textContent = descInput.value.trim() || 'La descripción del producto aparecerá aquí…';
+
+    const price = parseInt(priceInput.value, 10);
+    cardPrice.textContent = price > 0 ? '$' + price.toLocaleString('es-CO') : '$0';
+
+    if (catSelect.value) {
+      const opt = catSelect.options[catSelect.selectedIndex];
+      cardCat.textContent = opt.textContent.trim();
+    } else {
+      cardCat.textContent = 'Sin categoría';
+    }
+
+    const tags = [];
+    const cbDest  = document.querySelector('input[name="destacado"]');
+    const cbVend  = document.querySelector('input[name="mas_vendido"]');
+    const cbNuevo = document.querySelector('input[name="nuevo"]');
+    if (cbDest  && cbDest.checked)  tags.push('Destacado');
+    if (cbVend  && cbVend.checked)  tags.push('Más vendido');
+    if (cbNuevo && cbNuevo.checked) tags.push('Nuevo');
+
+    cardTags.innerHTML = tags.map(t =>
+      `<span class="inline-flex items-center rounded-full bg-mantequilla px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-chocolate">${t}</span>`
+    ).join('');
+  }
+
+  function updateCounter() {
+    descCounter.textContent = descInput.value.length + ' / 500';
+  }
+
+  function handleImage(e) {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      if (uploadPreview) {
+        uploadPreview.src = ev.target.result;
+        uploadPreview.classList.remove('hidden');
+      }
+      if (uploadPlaceholder) uploadPlaceholder.classList.add('hidden');
+      if (cardImg) {
+        cardImg.src = ev.target.result;
+        cardImg.classList.remove('hidden');
+      }
+      if (cardImgPh) cardImgPh.classList.add('hidden');
+    };
+    reader.readAsDataURL(file);
+  }
+
+  [nameInput, descInput, priceInput, catSelect].forEach(el => {
+    el.addEventListener('input', updatePreview);
+    el.addEventListener('change', updatePreview);
+  });
+  descInput.addEventListener('input', updateCounter);
+  ['destacado', 'mas_vendido', 'nuevo'].forEach(n => {
+    const cb = document.querySelector(`input[name="${n}"]`);
+    if (cb) cb.addEventListener('change', updatePreview);
+  });
+  if (imageInput) imageInput.addEventListener('change', handleImage);
+
+  updatePreview();
+  updateCounter();
+})();
+</script>
 
 {% endblock %}

@@ -8,7 +8,7 @@
   <link rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
 
-  {# MENSAJES FLOTANTES (TOASTS)                                  #}
+  {# MENSAJES FLOTANTES (TOASTS) #}
   {% if messages %}
   <div class="fixed bottom-6 right-6 md:bottom-10 md:right-10 z-[100] flex flex-col gap-3 w-full max-w-sm pointer-events-none">
     {% for message in messages %}
@@ -33,7 +33,7 @@
   
     <main class="flex-grow relative mx-auto w-full max-w-[1900px] px-4 sm:px-7 lg:px-10 2xl:px-14 3xl:px-20 py-10 lg:py-16">
       
-      <!-- Botón Volver (estilo píldora) -->
+      <!-- Botón Volver -->
       <a href="{% url 'catalogo' %}"
          class="group inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-bold text-chocolate/70 ring-1 ring-chocolate/10 shadow-soft hover:text-chocolate hover:ring-chocolate/30 hover:shadow-lift hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] transition-all duration-200 mb-8">
         <span class="material-symbols-outlined text-[18px] leading-none transition-transform duration-300 group-hover:-translate-x-1"
@@ -42,88 +42,103 @@
         </span>
         Volver al catálogo
       </a>
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-start">
+
+      <div class="grid grid-cols-1 lg:grid-cols-[0.85fr_1.15fr] gap-8 lg:gap-12 items-start">
           
-          <!-- SECCIÓN: GALERÍA -->
+          <!-- SECCIÓN: GALERÍA (se mueve con el scroll) -->
           <div class="relative w-full rounded-[2rem] lg:rounded-[2.5rem] overflow-hidden bg-rosaClaro/40 shadow-soft ring-1 ring-chocolate/10 group">
               {% if producto.imagen %}
-                  <img src="{{ producto.imagen.url }}" alt="Imagen de {{ producto.nombre }}" class="w-full h-[30rem] lg:h-[40rem] object-cover transition duration-700 group-hover:scale-105">
+                  <img src="{{ producto.imagen.url }}" alt="Imagen de {{ producto.nombre }}" class="w-full h-[24rem] lg:h-[32rem] object-cover transition duration-700 group-hover:scale-105">
               {% else %}
-                  <div class="w-full h-[30rem] lg:h-[40rem] flex items-center justify-center">
+                  <div class="w-full h-[24rem] lg:h-[32rem] flex items-center justify-center">
                       <span class="font-display text-lg font-bold text-chocolate/40">Sin imagen</span>
                   </div>
               {% endif %}
               
-              <!-- Destellos decorativos -->
               <span class="absolute top-6 right-6 text-mantequilla text-3xl animate-pulse z-10">✦</span>
               <span class="absolute bottom-6 left-6 text-rosa text-2xl animate-bounce z-10">✦</span>
           </div>
+
           <!-- SECCIÓN: INFORMACIÓN DEL PRODUCTO -->
-          <div class="flex flex-col justify-center py-2 lg:py-6">
+          <!-- 👇 SE QUITÓ justify-center y py para alinear con la imagen 👇 -->
+          <div class="flex flex-col">
               {% if producto.categoria %}
-                  <span class="inline-flex items-center gap-2 bg-mantequilla px-4 py-2 rounded-full text-[10px] lg:text-xs font-bold uppercase tracking-widest2 text-chocolate w-max mb-5 shadow-sm">
+                  <span class="inline-flex items-center gap-2 bg-mantequilla px-4 py-2 rounded-full text-[10px] lg:text-xs font-bold uppercase tracking-widest2 text-chocolate w-max mb-4 shadow-sm">
                       <span class="h-1.5 w-1.5 rounded-full bg-chocolate"></span>
-                      {{ producto.categoria.nombre }}
+                      {{ producto.categoria.get_categoria_display }}
                   </span>
               {% endif %}
-              <h1 class="font-display text-4xl md:text-5xl lg:text-6xl 3xl:text-7xl font-semibold leading-[1.05] tracking-tight text-chocolate">
+              
+              <h1 class="font-display text-3xl md:text-4xl lg:text-5xl 3xl:text-6xl font-semibold leading-[1.1] tracking-tight text-chocolate">
                   {{ producto.nombre }}
               </h1>
               
-              <p class="font-display text-3xl lg:text-4xl font-bold mt-4 text-cafe">{{ producto.precio|cop }}</p>
+              <p class="font-display text-2xl lg:text-3xl font-bold mt-3 text-cafe">{{ producto.precio|cop }}</p>
+
+              <!-- MENSAJE TOTALMENTE PERSONALIZABLE -->
+              <div class="mt-6 flex items-center gap-4 rounded-2xl bg-gradient-to-r from-mantequilla/60 to-transparent p-4 border-l-4 border-mantequilla w-full">
+                  <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-chocolate text-mantequilla shadow-sm">
+                      <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">palette</span>
+                  </span>
+                  <div>
+                      <p class="font-display text-base font-bold text-chocolate">Totalmente personalizable</p>
+                      <p class="text-xs lg:text-sm text-chocolate/70">Elige sabores, colores y decoración a tu gusto al confirmar tu pedido.</p>
+                  </div>
+              </div>
+
               <!-- Descripción -->
-              <div class="mt-8 bg-white p-6 lg:p-8 rounded-[2rem] shadow-sm ring-1 ring-chocolate/10 relative">
-                  <h3 class="font-display text-xl font-bold text-chocolate mb-3">Descripción</h3>
+              <div class="mt-6 bg-white p-5 lg:p-6 rounded-[2rem] shadow-sm ring-1 ring-chocolate/10 relative">
+                  <h3 class="font-display text-lg font-bold text-chocolate mb-2">Descripción</h3>
                   <p class="text-sm lg:text-base text-chocolate/80 leading-relaxed">{{ producto.descripcion }}</p>
               </div>
+
               <!-- Porciones -->
               {% if producto.porciones %}
-                  <div class="mt-4 bg-white/60 p-6 rounded-[2rem] ring-1 ring-chocolate/5">
-                      <h3 class="font-display text-lg font-bold text-chocolate mb-2">Rendimiento</h3>
+                  <div class="mt-4 bg-white/60 p-5 rounded-[2rem] ring-1 ring-chocolate/5">
+                      <h3 class="font-display text-base font-bold text-chocolate mb-1">Rendimiento</h3>
                        <p class="text-sm lg:text-base text-chocolate/80"><span class="font-bold text-chocolate">Porciones estimadas:</span> {{ producto.porciones }}</p>
                   </div>
               {% endif %}
-              <!-- BOTONES DE ACCIÓN-->
+
+              <!-- BOTONES DE ACCIÓN -->
                <div class="mt-8">
                   {% if user.is_staff %}
-                    <!-- Botones de administración (Solo para tu equipo) -->
                     <div class="flex flex-col sm:flex-row gap-3 lg:gap-4">
 
-                      {# ---- Editar producto (primario) ---- #}
                       <a href="{% url 'editar_producto' producto.id %}"
-                         class="group flex-1 inline-flex items-center justify-center gap-2.5 rounded-2xl bg-chocolate px-6 py-4 text-base lg:text-lg font-bold text-mantequilla shadow-soft hover:bg-cafe hover:shadow-lift hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] transition-all duration-200">
-                        <span class="material-symbols-outlined text-[22px] leading-none transition-transform duration-300 group-hover:-rotate-12"
+                         class="group flex-1 inline-flex items-center justify-center gap-2.5 rounded-2xl bg-chocolate px-6 py-3.5 lg:py-4 text-base lg:text-lg font-bold text-mantequilla shadow-soft hover:bg-cafe hover:shadow-lift hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] transition-all duration-200">
+                        <span class="material-symbols-outlined text-[20px] leading-none transition-transform duration-300 group-hover:-rotate-12"
                               style="font-variation-settings: 'FILL' 1, 'wght' 600, 'GRAD' 0, 'opsz' 24;">
                           edit
                         </span>
                         Editar producto
                       </a>
 
-                      {# ---- Eliminar (destructivo, outline refinado) ---- #}
-                      <a href="{% url 'eliminar_producto' producto.id %}"
-                         onclick="return confirm('¿Eliminar «{{ producto.nombre|escapejs }}»? Esta acción no se puede deshacer.');"
-                         class="group flex-1 inline-flex items-center justify-center gap-2.5 rounded-2xl bg-white ring-2 ring-red-200 px-6 py-4 text-base lg:text-lg font-bold text-red-600 hover:bg-red-600 hover:ring-red-600 hover:text-white hover:shadow-lift hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] transition-all duration-200">
-                        <span class="material-symbols-outlined text-[22px] leading-none transition-transform duration-300 group-hover:rotate-12"
-                              style="font-variation-settings: 'FILL' 1, 'wght' 600, 'GRAD' 0, 'opsz' 24;">
-                          delete
-                        </span>
-                        Eliminar
-                      </a>
+                      <form method="POST" action="{% url 'eliminar_producto' producto.id %}" class="flex-1" onsubmit="return confirm('¿Eliminar «{{ producto.nombre|escapejs }}»? Esta acción no se puede deshacer.');">
+                        {% csrf_token %}
+                        <button type="submit"
+                           class="group w-full inline-flex items-center justify-center gap-2.5 rounded-2xl bg-white ring-2 ring-red-200 px-6 py-3.5 lg:py-4 text-base lg:text-lg font-bold text-red-600 hover:bg-red-600 hover:ring-red-600 hover:text-white hover:shadow-lift hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] transition-all duration-200">
+                          <span class="material-symbols-outlined text-[20px] leading-none transition-transform duration-300 group-hover:rotate-12"
+                                style="font-variation-settings: 'FILL' 1, 'wght' 600, 'GRAD' 0, 'opsz' 24;">
+                            delete
+                          </span>
+                          Eliminar
+                        </button>
+                      </form>
                     </div>
                   {% else %}
         
-                    <!-- Botón de compra (Solo para clientes) con efecto shine + flecha -->
                     <form method="POST" action="{% url 'agregar_al_carrito' producto.id %}">
                       {% csrf_token %}
                       <button type="submit"
-                              class="group relative w-full overflow-hidden rounded-2xl bg-chocolate px-8 py-4 lg:py-5 text-base lg:text-lg font-bold text-mantequilla shadow-soft hover:shadow-lift hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] transition-all duration-200">
+                              class="group relative w-full overflow-hidden rounded-2xl bg-chocolate px-8 py-3.5 lg:py-4 text-base lg:text-lg font-bold text-mantequilla shadow-soft hover:shadow-lift hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] transition-all duration-200">
                         <span class="relative z-10 inline-flex items-center justify-center gap-2.5">
-                          <span class="material-symbols-outlined text-[24px] leading-none transition-transform duration-300 group-hover:scale-110"
+                          <span class="material-symbols-outlined text-[22px] leading-none transition-transform duration-300 group-hover:scale-110"
                                 style="font-variation-settings: 'FILL' 1, 'wght' 600, 'GRAD' 0, 'opsz' 24;">
                             shopping_cart
                           </span>
                           <span>Añadir al carrito</span>
-                          <span class="material-symbols-outlined text-[20px] leading-none transition-transform duration-300 group-hover:translate-x-1"
+                          <span class="material-symbols-outlined text-[18px] leading-none transition-transform duration-300 group-hover:translate-x-1"
                                 style="font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;">
                             arrow_forward
                           </span>
@@ -136,6 +151,7 @@
                 </div>
           </div>
       </div>
+
       <!-- ============================================================ -->
       <!-- SECCIÓN DE RESEÑAS                                           -->
       <!-- ============================================================ -->
@@ -149,7 +165,6 @@
           </div>
           <div class="grid grid-cols-1 lg:grid-cols-[0.8fr_1.2fr] gap-8 lg:gap-12">
               
-              <!-- COLUMNA IZQUIERDA: Formulario o Login -->
               {% if user.is_staff %}
               {% else %}
               <div class="bg-crema p-6 md:p-8 rounded-[2rem] shadow-soft ring-1 ring-chocolate/10 h-max order-2 lg:order-1">
@@ -159,7 +174,6 @@
                           {% if resena_usuario %}Edita tu reseña{% else %}Deja tu reseña{% endif %}
                       </h3>
                       
-                      <!-- Formulario para Guardar o Editar -->
                       <form method="POST" class="flex flex-col gap-4">
                           {% csrf_token %}
                           <input type="hidden" name="accion" value="guardar">
@@ -184,7 +198,6 @@
                               </button>
                           </div>
                       </form>
-                      <!-- Formulario separado para Eliminar -->
                       {% if resena_usuario %}
                       <form method="POST" class="mt-5 border-t border-chocolate/10 pt-5 text-center" onsubmit="return confirm('¿Estás seguro de que deseas eliminar tu reseña? Esta acción no se puede deshacer.');">
                           {% csrf_token %}
@@ -200,7 +213,6 @@
                       </form>
                       {% endif %}
                   {% else %}
-                      <!-- Petición de Login -->
                       <div class="text-center py-6">
                           <span class="grid h-14 w-14 place-items-center rounded-full bg-mantequilla text-chocolate mx-auto mb-4">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>
@@ -219,7 +231,7 @@
                   {% endif %}
               </div>
               {% endif %}
-              <!-- COLUMNA DERECHA: Lista de reseñas -->
+
               <div class="flex flex-col gap-5 order-1 lg:order-2">
                   <div class="flex items-center justify-between border-b border-chocolate/10 pb-3">
                     <h3 class="font-display text-xl font-bold text-chocolate">Reseñas publicadas</h3>
@@ -237,7 +249,6 @@
                                     <span class="font-bold text-chocolate">{{ resena.usuario.username }}</span>
                                   </div>
                                   
-                                  <!-- ESTRELLAS TIPO IMAGEN -->
                                   <div class="flex gap-0.5 mt-1 text-[#ffd97a]">
                                       {% for i in "12345"|make_list %}
                                           {% if forloop.counter <= resena.calificacion %}
@@ -254,7 +265,6 @@
                               </div>
                               <p class="text-sm lg:text-base text-chocolate/80 leading-relaxed">{{ resena.comentario }}</p>
                               
-                              <!-- Respuestas de la dueña -->
                               {% if resena.respuestas.all %}
                                   <div class="mt-4 bg-crema p-4 rounded-2xl border border-chocolate/5 relative">
                                       <div class="absolute -top-2 left-6 w-4 h-4 bg-crema border-t border-l border-chocolate/5 transform rotate-45"></div>
@@ -264,7 +274,7 @@
                                       {% endfor %}
                                   </div>
                               {% endif %}
-                              <!-- Botón para responder (solo staff) -->
+                              
                               {% if user.is_staff %}
                                   <button type="button" 
                                           onclick="document.getElementById('form-respuesta-{{ resena.id }}').classList.toggle('hidden')"
@@ -275,7 +285,6 @@
                                       </span>
                                       <span>Responder</span>
                                   </button>
-                                  <!-- Formulario oculto para responder -->
                                   <form id="form-respuesta-{{ resena.id }}" 
                                         method="POST" 
                                         class="hidden mt-3 flex flex-col gap-2 bg-crema/50 p-4 rounded-2xl border border-chocolate/10 shadow-inner">
@@ -309,8 +318,10 @@
               </div>
           </div>
       </div>
+
+      <!-- PRODUCTOS RELACIONADOS -->
       <div class="mt-20">
-          <p class="font-display text-2xl font-bold mb-6 text-chocolate">Productos relacionados por categoria</p>
+          <p class="font-display text-2xl font-bold mb-6 text-chocolate">Productos relacionados por categoría</p>
           <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 items-start">
               {% for relacionado in productos_relacionados %}
                   <article class="group flex flex-col h-full overflow-hidden rounded-[2rem] bg-white shadow-soft ring-1 ring-chocolate/5 transition-all hover:-translate-y-2 hover:shadow-lift">
@@ -339,6 +350,10 @@
                               <p class="font-display text-xl lg:text-2xl font-bold text-chocolate">
                                   {{ relacionado.precio|cop }}
                               </p>
+                              <a href="{% url 'producto_detalle' relacionado.id %}"
+                                 class="rounded-full bg-chocolate px-4 py-2.5 text-xs lg:text-sm font-bold text-mantequilla shadow-soft transition hover:bg-cafe hover:-translate-y-0.5">
+                                  Ver detalle
+                              </a>
                           </div>
                       </div>
                   </article>

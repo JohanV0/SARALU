@@ -45,7 +45,9 @@ def catalogo_view(request):
     if categoria_code:
         productos = productos.filter(categoria__categoria=categoria_code)
 
-    paginator = Paginator(productos, 2)
+    # 👇 AQUÍ SE CAMBIÓ A 8 PRODUCTOS POR PÁGINA 👇
+    paginator = Paginator(productos, 8)
+    
     page_number = request.GET.get("page")
     page_obj = paginator.get_page(page_number)
 

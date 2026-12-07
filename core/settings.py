@@ -107,7 +107,9 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
-STATIC_URL = 'static/'
+STATIC_URL = '/static/'
+STATIC_ROOT = BASE_DIR / 'staticfiles'
+STATICFILES_DIRS = [BASE_DIR / 'static']
 
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
@@ -129,4 +131,4 @@ EMAIL_HOST_PASSWORD = "zjoy chka zlpj kyds"
 
 DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
 
-WHATSAPP_NUMERO = "573208363321" 
+WHATSAPP_NUMERO = "573208363321"

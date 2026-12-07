@@ -3,43 +3,42 @@
 {% load moneda %}
 {% block title %}SARALU — Repostería Artesanal{% endblock %}
 {% block content %}
-  <section id="inicio" class="relative overflow-hidden bg-crema pt-10 pb-16 lg:pt-16 lg:pb-24 px-4 sm:px-10 lg:px-20 3xl:px-32">
-    <!-- Formas decorativas de fondo -->
+
+  {# ============================================================ #}
+  {# 1. HERO SECTION (INICIO)                                     #}
+  {# ============================================================ #}
+  <section id="inicio" class="relative overflow-hidden bg-crema mt-6 mx-4 lg:mx-8 rounded-[2rem] lg:rounded-[3rem] pt-12 pb-16 lg:pt-20 lg:pb-24 px-4 sm:px-10 lg:px-16 xl:px-20 3xl:px-32 shadow-soft">
     <div class="absolute -top-32 -left-32 w-[30rem] h-[30rem] bg-mantequilla rounded-full blur-3xl opacity-50 z-0"></div>
     <div class="absolute top-0 right-0 w-[35rem] h-[35rem] bg-rosaClaro rounded-full blur-3xl opacity-60 z-0"></div>
     <div class="absolute -bottom-20 right-1/4 w-80 h-80 bg-mantequilla rounded-full blur-3xl opacity-30 z-0"></div>
+    
     <div class="relative mx-auto w-full max-w-[1900px] z-10">
-      
-      <!-- Usamos flex-col para móvil (para ordenar los elementos como pediste) y grid para computadora -->
-      <div class="flex flex-col lg:grid lg:grid-cols-[1fr_1.2fr] gap-8 lg:gap-16 items-center">
+      <div class="flex flex-col lg:grid lg:grid-cols-[1fr_1.1fr] gap-10 lg:gap-12 items-center">
         
-        {# -------- 1. TÍTULO (Primero en móvil, Arriba-Izquierda en PC) -------- #}
-        <div class="order-1 lg:col-start-1 lg:row-start-1 text-center lg:text-left lg:pl-10 xl:pl-16 w-full">
-          
-          <!-- ETIQUETA: Solo visible en computadora -->
-          <div class="hidden lg:inline-flex items-center gap-2 rounded-full bg-rosaClaro px-5 py-2.5 shadow-sm mb-6">
-            <span class="h-2 w-2 rounded-full bg-mantequilla"></span>
+        {# Textos #}
+        <div class="order-1 lg:col-start-1 lg:row-start-1 text-center lg:text-left lg:pl-4 xl:pl-8 w-full">
+          <div class="hidden lg:inline-flex items-center gap-2 rounded-full bg-white/60 border border-rosa/20 backdrop-blur-sm px-5 py-2.5 shadow-sm mb-6">
+            <span class="h-2 w-2 rounded-full bg-rosa animate-pulse"></span>
             <span class="text-[10px] sm:text-xs font-bold uppercase tracking-widest2 text-cafe">
               Repostería hecha con cariño
             </span>
           </div>
-          <h1 class="mt-2 font-display text-5xl sm:text-6xl md:text-7xl lg:text-[5.5rem] xl:text-[6.5rem] 3xl:text-[7.5rem] font-bold leading-[1.05] tracking-tight text-chocolate">
+          
+          <h1 class="font-display text-5xl sm:text-6xl md:text-7xl lg:text-[5rem] xl:text-[6rem] font-bold leading-[1.05] tracking-tight text-chocolate">
             Pequeños<br />
             momentos,<br />
-            <span class="font-script text-rosa text-6xl sm:text-7xl md:text-8xl lg:text-[6.5rem] xl:text-[7.5rem] 3xl:text-[8.5rem] inline-block mt-2 pb-2 leading-[1.05]">
+            <span class="font-script text-rosa text-6xl sm:text-7xl md:text-8xl lg:text-[5.5rem] xl:text-[6.5rem] inline-block mt-2 pb-2 leading-[1.05] drop-shadow-sm">
               grandes<br />
-              sabores.<span class="text-4xl sm:text-5xl align-top ml-2">♥</span>
+              sabores.<span class="text-4xl sm:text-5xl align-top ml-2 text-chocolate">♥</span>
             </span>
           </h1>
         </div>
-        {# -------- 2. LOGO (Segundo en móvil, Derecha en PC) -------- #}
-        <div class="order-2 lg:col-start-2 lg:row-start-1 lg:row-span-2 relative flex justify-center lg:justify-end w-full px-2 sm:px-0 mb-4 lg:mb-0 self-center">
-          <div class="relative w-full max-w-[320px] sm:max-w-[400px] lg:max-w-[800px] xl:max-w-[950px] 3xl:max-w-[1100px] flex flex-col items-center">
+
+        {# Imagen Principal #}
+        <div class="order-2 lg:col-start-2 lg:row-start-1 lg:row-span-2 relative flex justify-center lg:justify-end w-full px-4 sm:px-0 mb-4 lg:mb-0 self-center">
+          <div class="relative w-full max-w-[320px] sm:max-w-[400px] lg:max-w-[650px] xl:max-w-[750px] flex flex-col items-center">
+            <img src="{% static 'img/logo.png' %}" alt="Ilustración SARALU" class="relative w-full max-h-[380px] sm:max-h-[450px] lg:max-h-[550px] object-contain z-10 drop-shadow-2xl" />
             
-            <!-- Imagen principal ajustada para móviles -->
-            <img src="{% static 'img/logo.png' %}" alt="Ilustración SARALU" class="relative w-full max-h-[420px] sm:max-h-[480px] lg:max-h-[620px] xl:max-h-[700px] object-contain z-10" />
-            
-            {# Elementos decorativos flotantes #}
             <span class="absolute top-10 -left-4 text-rosa text-3xl sm:text-4xl animate-pulse z-20">✦</span>
             <span class="absolute bottom-32 -left-8 sm:-left-12 text-mantequilla text-2xl sm:text-3xl animate-bounce z-20">✦</span>
             <span class="absolute top-1/4 -right-4 sm:-right-8 text-azul text-2xl sm:text-3xl z-20">♥</span>
@@ -48,16 +47,15 @@
             <span class="absolute -top-4 right-8 sm:-top-6 sm:right-12 text-azul text-xl sm:text-2xl z-20">✦</span>
           </div>
         </div>
-        {# -------- 3. BOTÓN Y TEXTO (Tercero en móvil, Abajo-Izquierda en PC) -------- #}
-        <div class="order-3 lg:col-start-1 lg:row-start-2 text-center lg:text-left lg:pl-10 xl:pl-16 w-full">
-          
-          <!-- ETIQUETA MÓVIL CONVERTIDA EN BOTÓN (Solo visible en celular) -->
-          <a href="{% url 'catalogo' %}" class="inline-flex lg:hidden items-center justify-center gap-2 rounded-full bg-chocolate px-6 py-3.5 text-sm font-bold text-mantequilla shadow-soft hover:bg-cafe hover:-translate-y-0.5 transition-all mb-6">
+
+        {# Texto secundario y botón #}
+        <div class="order-3 lg:col-start-1 lg:row-start-2 text-center lg:text-left lg:pl-4 xl:pl-8 w-full mt-6 lg:mt-0">
+          <a href="{% url 'catalogo' %}" class="inline-flex lg:hidden items-center justify-center gap-2 rounded-full bg-chocolate px-6 py-3.5 text-sm font-bold text-mantequilla shadow-soft hover:bg-cafe hover:-translate-y-0.5 transition-all mb-6 w-full sm:w-auto">
             <span class="h-2 w-2 rounded-full bg-mantequilla"></span>
-            Catalogo
+            Ir al Catálogo
             <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>
           </a>
-          <p class="mt-2 lg:mt-6 max-w-xl mx-auto lg:mx-0 text-base md:text-lg lg:text-xl leading-relaxed text-cafe font-medium">
+          <p class="mt-2 lg:mt-6 max-w-xl mx-auto lg:mx-0 text-base md:text-lg lg:text-xl leading-relaxed text-cafe/90 font-medium">
             En SARALÚ creamos repostería artesanal pensada para convertir cualquier momento en algo especial. Postres preparados con dedicación, ingredientes seleccionados y mucho amor.
           </p>
         </div>
@@ -66,274 +64,350 @@
   </section>
   
   {# ============================================================ #}
-  {# MÁS VENDIDOS — detalles de repostería agregados             #}
+  {# 2. MÁS VENDIDOS (CARRUSEL)                                   #}
   {# ============================================================ #}
-  <section id="mas-vendidos" class="relative py-20 lg:py-24 3xl:py-32 mx-4 lg:mx-8 my-8 rounded-[2rem] lg:rounded-[3rem] overflow-hidden">
-    <div class="absolute inset-0 bg-rosaClaro/45 rounded-[2rem] lg:rounded-[3rem]"></div>
-    
-    <!-- Patrón de puntos sutil y elementos flotantes de repostería -->
-    <div class="absolute inset-0 opacity-[0.03]" style="background-image: radial-gradient(#8B5A2B 1px, transparent 1px); background-size: 20px 20px;"></div>
-    <span class="absolute top-10 left-10 text-4xl opacity-40 select-none">🧁</span>
-    <span class="absolute bottom-20 right-12 text-3xl opacity-40 select-none">🍓</span>
-    <span class="absolute top-1/3 right-1/4 text-2xl opacity-30 select-none">🥐</span>
+  <section id="mas-vendidos" class="relative py-20 lg:py-24 mx-4 lg:mx-8 my-8 rounded-[2rem] lg:rounded-[3rem] overflow-hidden shadow-soft">
+    <div class="absolute inset-0 bg-rosaClaro/60 rounded-[2rem] lg:rounded-[3rem]"></div>
+    <div class="absolute inset-0 opacity-[0.04]" style="background-image: radial-gradient(#8B5A2B 1px, transparent 1px); background-size: 20px 20px;"></div>
     
     <span class="absolute top-16 left-1/4 text-mantequilla text-3xl animate-pulse z-10">✦</span>
     <span class="absolute bottom-10 left-10 text-rosa text-2xl animate-bounce z-10">✦</span>
-    <span class="absolute top-1/3 right-10 text-azul text-xl z-10">✦</span>
-    <div class="relative mx-auto w-full max-w-[1900px] px-6 lg:px-10 2xl:px-14 3xl:px-20">
+    
+    <div class="relative mx-auto w-full max-w-[1900px] px-6 lg:px-10 2xl:px-14 3xl:px-20 z-10">
       <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-10 lg:mb-14">
         <div>
           <span class="inline-flex items-center gap-2 text-[10px] lg:text-xs font-bold uppercase tracking-widest2 text-cafe">
-            <span class="h-2 w-2 rounded-full bg-mantequilla"></span>
+            <span class="h-2 w-2 rounded-full bg-chocolate"></span>
             Favoritos de la casa
           </span>
-          <h2 class="font-display mt-3 text-4xl md:text-5xl lg:text-6xl 3xl:text-7xl font-semibold tracking-tight text-chocolate">
-            Productos más vendidos
+          <h2 class="font-display mt-3 text-4xl md:text-5xl lg:text-6xl font-semibold tracking-tight text-chocolate">
+            Los más vendidos
           </h2>
           <p class="mt-3 max-w-2xl text-sm lg:text-base text-cafe">
             Los favoritos de nuestros clientes, preparados para endulzar cualquier ocasión.
           </p>
         </div>
-        <a href="{% url 'catalogo' %}"
-           class="group inline-flex items-center gap-3 text-sm lg:text-base font-bold text-chocolate hover:text-cafe transition self-start lg:self-auto">
-          Ver catálogo
-          <span class="grid h-9 w-9 place-items-center rounded-full bg-chocolate text-mantequilla transition group-hover:translate-x-1">
-            →
-          </span>
-        </a>
+        
+        <div class="flex items-center gap-4 self-start lg:self-auto">
+          <a href="{% url 'catalogo' %}" class="hidden sm:inline-flex items-center gap-2 text-sm font-bold text-chocolate hover:text-cafe transition">
+            Ver todo <span class="text-lg">→</span>
+          </a>
+        </div>
       </div>
       
-      {# === CARRUSEL MÓVIL / GRID DESKTOP === #}
-      <div class="flex md:grid md:grid-cols-4 gap-4 lg:gap-6 3xl:gap-8 items-stretch md:items-start overflow-x-auto snap-x snap-mandatory overscroll-x-contain scroll-smooth pb-4 -mx-6 px-6 md:mx-0 md:px-0 md:pb-0 md:overflow-visible [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
-        {% for producto in mas_vendidos %}
-          {% if producto.estado == 'DISPONIBLE' %}
-            <div class="snap-start shrink-0 w-[85%] sm:w-[45%] md:w-auto group rounded-[1.7rem] bg-crema p-3 md:p-4 3xl:p-5 shadow-soft md:hover:-translate-y-2 md:hover:shadow-lift transition-all flex flex-col border border-white/50">
-              <a href="{% url 'producto_detalle' producto.id %}" class="block">
-                <div class="relative aspect-[4/3] w-full overflow-hidden rounded-[1.35rem] bg-rosaClaro">
-                  {% if producto.imagen %}
-                    <img
-                      src="{{ producto.imagen.url }}"
-                      alt="{{ producto.nombre }}"
-                      class="h-full w-full object-cover object-center transition duration-700 group-hover:scale-105"
-                    />
-                  {% endif %}
-                  <!-- Detalle: cintilla superior tipo repostería -->
-                  <div class="absolute top-0 inset-x-0 h-1.5 bg-[repeating-linear-gradient(45deg,#F9A8D4,#F9A8D4_10px,#FDE68A_10px,#FDE68A_20px)]"></div>
-                  <span class="absolute top-3 left-3 grid h-8 w-8 place-items-center rounded-full bg-mantequilla font-display text-sm font-bold text-chocolate shadow-soft">
-                    {{ forloop.counter }}
-                  </span>
-                </div>
-                <div class="pt-4 px-1">
-                  <h3 class="font-display text-base lg:text-lg 3xl:text-xl font-semibold truncate text-chocolate">
-                    {{ producto.nombre }}
-                  </h3>
-                  <p class="mt-1 text-sm font-bold text-cafe">
+      {# Contenedor Relativo para las flechas #}
+      <div class="relative group/carousel">
+        
+        {# Flecha Izquierda #}
+        <button onclick="scrollCarousel('carousel-mas-vendidos', -1)" aria-label="Anterior" class="absolute left-0 md:-left-6 top-1/2 -translate-y-1/2 z-20 flex h-10 w-10 md:h-12 md:w-12 place-items-center justify-center rounded-full bg-white/90 backdrop-blur-sm text-chocolate shadow-lg ring-1 ring-chocolate/10 hover:bg-mantequilla hover:scale-110 transition-all md:opacity-0 md:group-hover/carousel:opacity-100">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 md:h-6 md:w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
+        </button>
+
+        {# Carrusel Más Vendidos #}
+        <div id="carousel-mas-vendidos" class="flex overflow-x-auto snap-x snap-mandatory scroll-smooth gap-5 lg:gap-6 pb-6 -mx-6 px-6 lg:mx-0 lg:px-0 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+          {% for producto in mas_vendidos %}
+            {% if producto.estado == 'DISPONIBLE' %}
+              <div class="snap-start shrink-0 w-[calc(100vw-4rem)] sm:w-[310px] lg:w-[calc(25%-15px)] xl:w-[calc(25%-18px)] group rounded-[1.7rem] bg-white ring-1 ring-chocolate/5 p-3 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-lift flex flex-col">
+                
+                <a href="{% url 'producto_detalle' producto.id %}" class="block relative overflow-hidden rounded-[1.35rem]">
+                  <div class="relative aspect-[4/3] w-full bg-rosaClaro">
+                    {% if producto.imagen %}
+                      <img src="{{ producto.imagen.url }}" alt="{{ producto.nombre }}" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+                    {% endif %}
+                    <div class="absolute top-0 inset-x-0 h-1.5 bg-[repeating-linear-gradient(45deg,#F9A8D4,#F9A8D4_10px,#FDE68A_10px,#FDE68A_20px)]"></div>
+                    <span class="absolute top-3 left-3 inline-flex items-center gap-1 rounded-full bg-mantequilla px-2.5 py-1 font-display text-[10px] font-bold uppercase tracking-widest2 text-chocolate shadow-sm">
+                      <span class="h-1 w-1 rounded-full bg-chocolate"></span>
+                      Top Ventas
+                    </span>
+                  </div>
+                </a>
+                
+                <div class="flex flex-col flex-1 p-3 pt-4">
+                  <a href="{% url 'producto_detalle' producto.id %}">
+                    <h3 class="font-display text-lg font-bold truncate text-chocolate group-hover:text-cafe transition">
+                      {{ producto.nombre }}
+                    </h3>
+                  </a>
+                  <p class="mt-1.5 font-display text-xl font-bold text-chocolate/80">
                     {{ producto.precio|cop }}
                   </p>
+                  
+                  <div class="mt-auto pt-5">
+                    {% if user.is_authenticated and user.is_staff %}
+                      <!-- BOTONES DE ADMIN -->
+                      <div class="flex items-center gap-2 w-full">
+                        <a href="{% url 'producto_detalle' producto.id %}"
+                          class="flex-1 text-center rounded-full bg-chocolate px-2 py-2.5 text-[11px] sm:text-xs font-bold text-mantequilla shadow-soft transition hover:bg-cafe hover:-translate-y-0.5">
+                            Ver detalle
+                        </a>
+                        <form action="{% url 'eliminar_producto' producto.id %}" method="post" class="flex-1 inline-flex">
+                          {% csrf_token %}
+                          <button type="submit"
+                            onclick="return confirm('¿Seguro que desea eliminar este producto?')"
+                            class="w-full rounded-full bg-red-500/10 text-red-600 px-2 py-2.5 text-[11px] sm:text-xs font-bold shadow-soft transition hover:bg-red-500 hover:text-white hover:-translate-y-0.5">
+                              Eliminar
+                          </button>
+                        </form>
+                      </div>
+                    {% else %}
+                      <!-- BOTÓN DE COMPRA NORMAL -->
+                      <form method="post" action="{% url 'agregar_al_carrito' producto.id %}" class="w-full">
+                        {% csrf_token %}
+                        <button type="submit" class="w-full rounded-full bg-chocolate px-3 py-3 text-xs font-bold text-mantequilla shadow-sm hover:bg-cafe hover:shadow-md hover:-translate-y-0.5 transition-all">
+                          Añadir al carrito
+                        </button>
+                      </form>
+                    {% endif %}
+                  </div>
                 </div>
-              </a>
-              <form method="post" action="{% url 'agregar_al_carrito' producto.id %}" class="mt-4">
-                {% csrf_token %}
-                <button type="submit"
-                        class="w-full rounded-full bg-chocolate px-3 py-2.5 text-xs lg:text-sm font-bold text-mantequilla hover:bg-cafe transition">
-                  Añadir al carrito
-                </button>
-              </form>
+              </div>
+            {% endif %}
+          {% empty %}
+            <div class="w-full rounded-[2rem] bg-white/60 ring-1 ring-chocolate/5 px-6 py-16 text-center shadow-sm">
+              <span class="text-4xl">🧁</span>
+              <h3 class="mt-4 font-display text-xl font-semibold text-chocolate">Sin productos disponibles</h3>
             </div>
-          {% endif %}
-        {% empty %}
-          <div class="w-full md:col-span-full rounded-[2rem] bg-crema px-6 py-20 text-center shadow-soft">
-            <div class="mx-auto grid h-14 w-14 place-items-center rounded-full bg-mantequilla text-chocolate text-2xl">
-              🧁
-            </div>
-            <h3 class="mt-5 font-display text-xl lg:text-2xl font-semibold text-chocolate">
-              Sin productos disponibles
-            </h3>
-          </div>
-        {% endfor %}
+          {% endfor %}
+        </div>
+
+        {# Flecha Derecha #}
+        <button onclick="scrollCarousel('carousel-mas-vendidos', 1)" aria-label="Siguiente" class="absolute right-0 md:-right-6 top-1/2 -translate-y-1/2 z-20 flex h-10 w-10 md:h-12 md:w-12 place-items-center justify-center rounded-full bg-white/90 backdrop-blur-sm text-chocolate shadow-lg ring-1 ring-chocolate/10 hover:bg-mantequilla hover:scale-110 transition-all md:opacity-0 md:group-hover/carousel:opacity-100">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 md:h-6 md:w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+        </button>
       </div>
-      {% if mas_vendidos %}
-        <p class="md:hidden mt-2 text-center text-[10px] font-bold uppercase tracking-widest2 text-cafe/60 flex items-center justify-center gap-2 select-none">
-          <span aria-hidden="true">←</span>
-          <span>Desliza para ver más</span>
-          <span aria-hidden="true">→</span>
-        </p>
-      {% endif %}
+
     </div>
   </section>
+
   {# ============================================================ #}
-  {# CATÁLOGO DESTACADO — Imágenes más pequeñas                   #}
+  {# 3. CATÁLOGO DESTACADO (CARRUSEL)                             #}
   {# ============================================================ #}
-  <section id="catalogo-destacado"
-           class="relative mx-auto w-full max-w-[1900px] px-6 lg:px-10 2xl:px-14 3xl:px-20 py-20 lg:py-24 3xl:py-32">
+  <section id="catalogo-destacado" class="relative mx-auto w-full max-w-[1900px] px-6 lg:px-10 2xl:px-14 3xl:px-20 py-16 lg:py-20">
     <span class="absolute top-20 right-10 text-rosa text-3xl animate-pulse">✦</span>
     <span class="absolute bottom-40 left-10 text-mantequilla text-2xl animate-bounce">✦</span>
-    <span class="absolute top-1/2 right-1/3 text-azul text-xl">✦</span>
-    <div class="mb-12 lg:mb-14 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+    
+    <div class="mb-10 lg:mb-14 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
       <div>
         <span class="inline-flex items-center gap-2 text-[10px] lg:text-xs font-bold uppercase tracking-widest2 text-cafe">
           <span class="h-2 w-2 rounded-full bg-rosa"></span>
-          Selección SARALU
+          Selección especial
         </span>
-        <h2 class="font-display mt-3 text-4xl md:text-5xl lg:text-6xl 3xl:text-7xl font-semibold tracking-tight text-chocolate">
+        <h2 class="font-display mt-3 text-4xl md:text-5xl lg:text-6xl font-semibold tracking-tight text-chocolate">
           Catálogo destacado
         </h2>
         <p class="mt-3 max-w-2xl text-sm lg:text-base text-cafe">
           Una selección de nuestras creaciones para que encuentres tu próximo postre favorito.
         </p>
       </div>
-      <a href="{% url 'catalogo' %}"
-         class="group inline-flex items-center gap-3 text-sm lg:text-base font-bold text-chocolate">
-        Ver todo
-        <span class="grid h-9 w-9 place-items-center rounded-full bg-rosaClaro text-chocolate transition group-hover:translate-x-1">
-          →
-        </span>
-      </a>
+
+      <div class="flex items-center gap-4 self-start lg:self-auto">
+        <a href="{% url 'catalogo' %}" class="hidden sm:inline-flex items-center gap-2 text-sm font-bold text-chocolate hover:text-cafe transition">
+          Ver todo <span class="text-lg">→</span>
+        </a>
+      </div>
     </div>
     
-    {# === CARRUSEL MÓVIL / GRID DESKTOP === #}
-    <div class="flex md:grid md:grid-cols-4 gap-4 lg:gap-6 3xl:gap-8 items-stretch md:items-start overflow-x-auto snap-x snap-mandatory overscroll-x-contain scroll-smooth pb-4 -mx-6 px-6 md:mx-0 md:px-0 md:pb-0 md:overflow-visible [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
-      {% for producto in destacados %}
-        {% if producto.estado == 'DISPONIBLE' %}
-          <div class="snap-start shrink-0 w-[85%] sm:w-[45%] md:w-auto group rounded-[1.7rem] bg-crema p-3 md:p-4 3xl:p-5 shadow-soft md:hover:-translate-y-2 md:hover:shadow-lift transition-all flex flex-col border border-white/50">
-            <a href="{% url 'producto_detalle' producto.id %}" class="block">
-              <div class="relative aspect-[4/3] w-full overflow-hidden rounded-[1.35rem] bg-rosaClaro">
-                {% if producto.imagen %}
-                  <img
-                    src="{{ producto.imagen.url }}"
-                    alt="{{ producto.nombre }}"
-                    class="h-full w-full object-cover object-center transition duration-700 group-hover:scale-105"
-                  />
-                {% endif %}
-                <!-- Detalle: cintilla superior tipo repostería -->
-                <div class="absolute top-0 inset-x-0 h-1.5 bg-[repeating-linear-gradient(45deg,#F9A8D4,#F9A8D4_10px,#FDE68A_10px,#FDE68A_20px)]"></div>
-                <span class="absolute top-3 left-3 grid h-8 w-8 place-items-center rounded-full bg-mantequilla font-display text-sm font-bold text-chocolate shadow-soft">
-                  {{ forloop.counter }}
-                </span>
-              </div>
-              <div class="pt-4 px-1">
-                <h3 class="font-display text-base lg:text-lg 3xl:text-xl font-semibold truncate text-chocolate">
-                  {{ producto.nombre }}
-                </h3>
-                <p class="mt-1 text-sm font-bold text-cafe">
+    {# Contenedor Relativo para las flechas #}
+    <div class="relative group/carousel-dest">
+      
+      {# Flecha Izquierda #}
+      <button onclick="scrollCarousel('carousel-destacados', -1)" aria-label="Anterior" class="absolute left-0 md:-left-6 top-1/2 -translate-y-1/2 z-20 flex h-10 w-10 md:h-12 md:w-12 place-items-center justify-center rounded-full bg-white/90 backdrop-blur-sm text-chocolate shadow-lg ring-1 ring-chocolate/10 hover:bg-mantequilla hover:scale-110 transition-all md:opacity-0 md:group-hover/carousel-dest:opacity-100">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 md:h-6 md:w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
+      </button>
+
+      {# Carrusel Destacados #}
+      <div id="carousel-destacados" class="flex overflow-x-auto snap-x snap-mandatory scroll-smooth gap-5 lg:gap-6 pb-6 -mx-6 px-6 lg:mx-0 lg:px-0 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+        {% for producto in destacados %}
+          {% if producto.estado == 'DISPONIBLE' %}
+            <div class="snap-start shrink-0 w-[calc(100vw-4rem)] sm:w-[310px] lg:w-[calc(25%-15px)] xl:w-[calc(25%-18px)] group rounded-[1.7rem] bg-white ring-1 ring-chocolate/5 p-3 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-lift flex flex-col">
+              
+              <a href="{% url 'producto_detalle' producto.id %}" class="block relative overflow-hidden rounded-[1.35rem]">
+                <div class="relative aspect-[4/3] w-full bg-rosaClaro">
+                  {% if producto.imagen %}
+                    <img src="{{ producto.imagen.url }}" alt="{{ producto.nombre }}" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+                  {% endif %}
+                  <div class="absolute top-0 inset-x-0 h-1.5 bg-[repeating-linear-gradient(45deg,#F9A8D4,#F9A8D4_10px,#FDE68A_10px,#FDE68A_20px)]"></div>
+                  <span class="absolute top-3 left-3 inline-flex items-center gap-1 rounded-full bg-rosaClaro px-2.5 py-1 font-display text-[10px] font-bold uppercase tracking-widest2 text-chocolate shadow-sm">
+                    <span class="h-1 w-1 rounded-full bg-rosa"></span>
+                    Favorito
+                  </span>
+                </div>
+              </a>
+              
+              <div class="flex flex-col flex-1 p-3 pt-4">
+                <a href="{% url 'producto_detalle' producto.id %}">
+                  <h3 class="font-display text-lg font-bold truncate text-chocolate group-hover:text-cafe transition">
+                    {{ producto.nombre }}
+                  </h3>
+                </a>
+                <p class="mt-1.5 font-display text-xl font-bold text-chocolate/80">
                   {{ producto.precio|cop }}
                 </p>
-              </div>
-            </a>
-            <form method="post" action="{% url 'agregar_al_carrito' producto.id %}" class="mt-4">
-              {% csrf_token %}
-              <button type="submit"
-                      class="w-full rounded-full bg-chocolate px-3 py-2.5 text-xs lg:text-sm font-bold text-mantequilla hover:bg-cafe transition">
-                Añadir al carrito
-              </button>
-            </form>
-          </div>
-        {% endif %}
-      {% empty %}
-        <div class="w-full md:col-span-full rounded-[2rem] bg-crema px-6 py-20 text-center shadow-soft">
-          <span class="grid h-16 w-16 place-items-center rounded-full bg-mantequilla text-chocolate text-2xl">
-            +
-          </span>
-          <h3 class="mt-5 font-display text-xl lg:text-2xl font-semibold text-chocolate">
-            Sin productos disponibles
-          </h3>
-        </div>
-      {% endfor %}
-    </div>
-    {% if destacados %}
-      <p class="md:hidden mt-2 text-center text-[10px] font-bold uppercase tracking-widest2 text-cafe/60 flex items-center justify-center gap-2 select-none">
-        <span aria-hidden="true">←</span>
-        <span>Desliza para ver más</span>
-        <span aria-hidden="true">→</span>
-      </p>
-    {% endif %}
-  </section>
-  {# ============================================================ #}
-  {# PRODUCTOS NUEVOS                                               #}
-  {# ============================================================ #}
-  <section id="es_nuevo" class="relative py-20 lg:py-24 3xl:py-32 mx-4 lg:mx-8 my-8 rounded-[2rem] lg:rounded-[3rem] overflow-hidden">
-    <div class="absolute inset-0 bg-mantequilla/35 rounded-[2rem] lg:rounded-[3rem]"></div>
-    <span class="absolute top-16 right-20 text-rosa text-3xl animate-pulse z-10">✦</span>
-    <span class="absolute bottom-10 left-10 text-chocolate/30 text-2xl z-10">✦</span>
-    <span class="absolute top-1/2 left-1/4 text-mantequilla text-xl z-10">✦</span>
-    <div class="relative mx-auto w-full max-w-[1900px] px-6 lg:px-10 2xl:px-14 3xl:px-20">
-      <div class="mb-12 lg:mb-14">
-        <span class="inline-flex items-center gap-2 text-[10px] lg:text-xs font-bold uppercase tracking-widest2 text-cafe">
-          <span class="h-2 w-2 rounded-full bg-rosa"></span>
-          Recién horneados
-        </span>
-        <h2 class="font-display mt-3 text-4xl md:text-5xl lg:text-6xl 3xl:text-7xl font-semibold tracking-tight text-chocolate">
-          Productos nuevos
-        </h2>
-        <p class="mt-3 max-w-2xl text-sm lg:text-base text-cafe">
-          Nuevas creaciones hechas para sorprenderte.
-        </p>
-      </div>
-      <div class="space-y-5 3xl:space-y-7">
-        {% for producto in es_nuevos %}
-          {% if producto.estado == 'DISPONIBLE' %}
-            <div class="group relative grid grid-cols-1 md:grid-cols-[260px_1fr] lg:grid-cols-[300px_1fr] 3xl:grid-cols-[360px_1fr] items-center rounded-[2rem] 3xl:rounded-[2.5rem] bg-crema overflow-hidden shadow-soft hover:shadow-lift hover:-translate-y-1 transition-all">
-              <a href="{% url 'producto_detalle' producto.id %}"
-                 class="relative block w-full aspect-[4/3] md:h-52 lg:h-56 3xl:h-64 overflow-hidden">
-                {% if producto.imagen %}
-                  <img
-                    src="{{ producto.imagen.url }}"
-                    alt="{{ producto.nombre }}"
-                    class="h-full w-full object-cover object-center transition duration-700 group-hover:scale-105"
-                  />
-                {% endif %}
-                <span class="absolute left-5 top-5 inline-flex items-center gap-2 rounded-full bg-rosa px-3 py-1.5 text-[10px] lg:text-xs font-bold uppercase tracking-widest2 text-chocolate shadow-soft">
-                  <span class="h-1.5 w-1.5 rounded-full bg-chocolate"></span>
-                  Nuevo
-                </span>
-              </a>
-              <div class="flex flex-col justify-between p-6 md:p-8 3xl:p-10">
-                <div>
-                  <a href="{% url 'producto_detalle' producto.id %}">
-                    <h3 class="font-display text-2xl lg:text-3xl 3xl:text-4xl font-semibold text-chocolate hover:text-cafe transition">
-                      {{ producto.nombre }}
-                    </h3>
-                  </a>
-                  <p class="mt-3 max-w-2xl text-base lg:text-lg text-cafe line-clamp-3">
-                    {{ producto.descripcion }}
-                  </p>
-                </div>
-                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5 mt-7">
-                  <p class="font-display text-2xl lg:text-3xl 3xl:text-4xl font-bold text-chocolate">
-                    {{ producto.precio|cop }}
-                  </p>
-                  <form method="post" action="{% url 'agregar_al_carrito' producto.id %}">
-                    {% csrf_token %}
-                    <button type="submit"
-                            class="inline-flex items-center justify-center gap-2 rounded-full bg-chocolate px-6 py-3 lg:px-7 lg:py-3.5 text-sm lg:text-base font-bold text-mantequilla shadow-soft hover:bg-cafe transition">
-                      Añadir al carrito
-                      <span>→</span>
-                    </button>
-                  </form>
+                
+                <div class="mt-auto pt-5">
+                  {% if user.is_authenticated and user.is_staff %}
+                    <!-- BOTONES DE ADMIN -->
+                    <div class="flex items-center gap-2 w-full">
+                      <a href="{% url 'producto_detalle' producto.id %}"
+                        class="flex-1 text-center rounded-full bg-chocolate px-2 py-2.5 text-[11px] sm:text-xs font-bold text-mantequilla shadow-soft transition hover:bg-cafe hover:-translate-y-0.5">
+                          Ver detalle
+                      </a>
+                      <form action="{% url 'eliminar_producto' producto.id %}" method="post" class="flex-1 inline-flex">
+                        {% csrf_token %}
+                        <button type="submit"
+                          onclick="return confirm('¿Seguro que desea eliminar este producto?')"
+                          class="w-full rounded-full bg-red-500/10 text-red-600 px-2 py-2.5 text-[11px] sm:text-xs font-bold shadow-soft transition hover:bg-red-500 hover:text-white hover:-translate-y-0.5">
+                            Eliminar
+                        </button>
+                      </form>
+                    </div>
+                  {% else %}
+                    <!-- BOTÓN DE COMPRA NORMAL -->
+                    <form method="post" action="{% url 'agregar_al_carrito' producto.id %}" class="w-full">
+                      {% csrf_token %}
+                      <button type="submit" class="w-full rounded-full bg-chocolate px-3 py-3 text-xs font-bold text-mantequilla shadow-sm hover:bg-cafe hover:shadow-md hover:-translate-y-0.5 transition-all">
+                        Añadir al carrito
+                      </button>
+                    </form>
+                  {% endif %}
                 </div>
               </div>
             </div>
           {% endif %}
         {% empty %}
-          <div class="rounded-[2rem] bg-crema/80 px-6 py-20 text-center shadow-soft">
-            <h3 class="font-display text-xl lg:text-2xl font-semibold text-chocolate">
-              Sin productos disponibles.
-            </h3>
-            <p class="mt-2 text-sm lg:text-base text-cafe">
-              Muy pronto tendremos nuevas delicias.
-            </p>
+          <div class="w-full rounded-[2rem] bg-white ring-1 ring-chocolate/5 px-6 py-16 text-center shadow-sm">
+            <span class="text-4xl">🍰</span>
+            <h3 class="mt-4 font-display text-xl font-semibold text-chocolate">Sin productos destacados</h3>
           </div>
         {% endfor %}
       </div>
+
+      {# Flecha Derecha #}
+      <button onclick="scrollCarousel('carousel-destacados', 1)" aria-label="Siguiente" class="absolute right-0 md:-right-6 top-1/2 -translate-y-1/2 z-20 flex h-10 w-10 md:h-12 md:w-12 place-items-center justify-center rounded-full bg-white/90 backdrop-blur-sm text-chocolate shadow-lg ring-1 ring-chocolate/10 hover:bg-mantequilla hover:scale-110 transition-all md:opacity-0 md:group-hover/carousel-dest:opacity-100">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 md:h-6 md:w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+      </button>
     </div>
   </section>
+
   {# ============================================================ #}
-  {# CTA FINAL — Más pequeño                                       #}
+  {# 4. PRODUCTOS NUEVOS (CARRUSEL HORIZONTAL)                    #}
   {# ============================================================ #}
-  <section class="relative overflow-hidden bg-chocolate py-16 lg:py-20 3xl:py-28 text-crema mx-4 lg:mx-8 mb-8 rounded-[2rem] lg:rounded-[3rem]">
+  <section id="es_nuevo" class="relative py-20 lg:py-24 mx-4 lg:mx-8 my-8 rounded-[2rem] lg:rounded-[3rem] overflow-hidden shadow-soft">
+    <div class="absolute inset-0 bg-gradient-to-br from-mantequilla/30 to-rosaClaro/40 rounded-[2rem] lg:rounded-[3rem]"></div>
+    
+    <span class="absolute top-16 right-20 text-rosa text-3xl animate-pulse z-10">✦</span>
+    <span class="absolute bottom-10 left-10 text-chocolate/20 text-2xl z-10">✦</span>
+    
+    <div class="relative mx-auto w-full max-w-[1900px] px-6 lg:px-10 2xl:px-14 3xl:px-20 z-10">
+      <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-10 lg:mb-14">
+        <div>
+          <span class="inline-flex items-center gap-2 text-[10px] lg:text-xs font-bold uppercase tracking-widest2 text-cafe">
+            <span class="h-2 w-2 rounded-full bg-rosa"></span>
+            Recién horneados
+          </span>
+          <h2 class="font-display mt-3 text-4xl md:text-5xl lg:text-6xl font-semibold tracking-tight text-chocolate">
+            Novedades
+          </h2>
+          <p class="mt-3 max-w-2xl text-sm lg:text-base text-cafe">
+            Nuevas creaciones hechas para sorprenderte.
+          </p>
+        </div>
+      </div>
+      
+      {# Contenedor Relativo para las flechas #}
+      <div class="relative group/carousel-nuevos">
+        
+        {# Flecha Izquierda #}
+        <button onclick="scrollCarousel('carousel-novedades', -1)" aria-label="Anterior" class="absolute left-0 md:-left-6 top-1/2 -translate-y-1/2 z-20 flex h-10 w-10 md:h-12 md:w-12 place-items-center justify-center rounded-full bg-white/90 backdrop-blur-sm text-chocolate shadow-lg ring-1 ring-chocolate/10 hover:bg-mantequilla hover:scale-110 transition-all md:opacity-0 md:group-hover/carousel-nuevos:opacity-100">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 md:h-6 md:w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
+        </button>
+
+        {# Carrusel Novedades #}
+        <div id="carousel-novedades" class="flex overflow-x-auto snap-x snap-mandatory scroll-smooth gap-5 lg:gap-6 pb-6 -mx-6 px-6 lg:mx-0 lg:px-0 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+          {% for producto in es_nuevos %}
+            {% if producto.estado == 'DISPONIBLE' %}
+              <div class="snap-start shrink-0 w-[calc(100vw-4rem)] md:w-[calc(50%-12px)] group relative grid grid-cols-1 sm:grid-cols-[200px_1fr] lg:grid-cols-[250px_1fr] items-stretch rounded-[2rem] bg-white ring-1 ring-chocolate/5 overflow-hidden shadow-sm hover:shadow-lift hover:-translate-y-1 transition-all duration-300">
+                
+                <a href="{% url 'producto_detalle' producto.id %}" class="relative block w-full h-56 sm:h-full min-h-[200px] overflow-hidden bg-rosaClaro">
+                  {% if producto.imagen %}
+                    <img src="{{ producto.imagen.url }}" alt="{{ producto.nombre }}" class="absolute inset-0 h-full w-full object-cover object-center transition duration-700 group-hover:scale-105" />
+                  {% endif %}
+                  <span class="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-rosa px-3 py-1 text-[10px] font-bold uppercase tracking-widest2 text-chocolate shadow-soft">
+                    <span class="h-1.5 w-1.5 rounded-full bg-chocolate animate-pulse"></span>
+                    Nuevo
+                  </span>
+                </a>
+                
+                <div class="flex flex-col justify-between p-5 lg:p-6">
+                  <div>
+                    <a href="{% url 'producto_detalle' producto.id %}">
+                      <h3 class="font-display text-xl lg:text-2xl font-bold text-chocolate hover:text-cafe transition line-clamp-1">
+                        {{ producto.nombre }}
+                      </h3>
+                    </a>
+                    <p class="mt-2 text-sm text-cafe leading-relaxed line-clamp-2">
+                      {{ producto.descripcion }}
+                    </p>
+                  </div>
+                  
+                  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mt-4 pt-4 border-t border-chocolate/5 w-full">
+                    <p class="font-display text-xl lg:text-2xl font-bold text-chocolate">
+                      {{ producto.precio|cop }}
+                    </p>
+                    
+                    {% if user.is_authenticated and user.is_staff %}
+                      <!-- BOTONES DE ADMIN (Tamaño original en Novedades) -->
+                      <div class="flex items-center gap-2">
+                        <a href="{% url 'producto_detalle' producto.id %}"
+                          class="rounded-full bg-chocolate px-4 py-2.5 text-xs lg:text-sm font-bold text-mantequilla shadow-soft transition hover:bg-cafe hover:-translate-y-0.5">
+                            Ver detalle
+                        </a>
+                        
+                        <form action="{% url 'eliminar_producto' producto.id %}" method="post" class="inline-flex">
+                          {% csrf_token %}
+                          <button type="submit"
+                            onclick="return confirm('¿Seguro que desea eliminar este producto?')"
+                            class="rounded-full bg-red-500/10 text-red-600 px-4 py-2.5 text-xs lg:text-sm font-bold shadow-soft transition hover:bg-red-500 hover:text-white hover:-translate-y-0.5">
+                              Eliminar
+                          </button>
+                        </form>
+                      </div>
+                    {% else %}
+                      <!-- BOTÓN DE COMPRA NORMAL -->
+                      <form method="post" action="{% url 'agregar_al_carrito' producto.id %}">
+                        {% csrf_token %}
+                        <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 rounded-full bg-chocolate px-4 py-2.5 text-xs font-bold text-mantequilla shadow-sm hover:bg-cafe transition">
+                          Añadir al carrito
+                        </button>
+                      </form>
+                    {% endif %}
+                  </div>
+                </div>
+              </div>
+            {% endif %}
+          {% empty %}
+            <div class="w-full rounded-[2rem] bg-white/60 px-6 py-20 text-center shadow-sm ring-1 ring-chocolate/5">
+              <span class="text-4xl">🥐</span>
+              <h3 class="mt-4 font-display text-xl lg:text-2xl font-semibold text-chocolate">Sin novedades por ahora</h3>
+              <p class="mt-2 text-sm lg:text-base text-cafe">Muy pronto tendremos nuevas delicias.</p>
+            </div>
+          {% endfor %}
+        </div>
+
+        {# Flecha Derecha #}
+        <button onclick="scrollCarousel('carousel-novedades', 1)" aria-label="Siguiente" class="absolute right-0 md:-right-6 top-1/2 -translate-y-1/2 z-20 flex h-10 w-10 md:h-12 md:w-12 place-items-center justify-center rounded-full bg-white/90 backdrop-blur-sm text-chocolate shadow-lg ring-1 ring-chocolate/10 hover:bg-mantequilla hover:scale-110 transition-all md:opacity-0 md:group-hover/carousel-nuevos:opacity-100">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 md:h-6 md:w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  {# ============================================================ #}
+  {# 5. CTA FINAL                                                 #}
+  {# ============================================================ #}
+  <section class="relative overflow-hidden bg-chocolate py-16 lg:py-24 text-crema mx-4 lg:mx-8 mb-8 rounded-[2rem] lg:rounded-[3rem] shadow-soft">
     <span class="absolute top-10 left-10 text-mantequilla text-2xl animate-pulse z-10">✦</span>
     <span class="absolute bottom-10 right-10 text-rosa text-xl animate-bounce z-10">✦</span>
-    <span class="absolute top-1/2 right-1/4 text-mantequilla/50 text-lg z-10">✦</span>
     
     <div class="pointer-events-none absolute -top-32 -right-32 h-[400px] w-[400px] rounded-full bg-rosa/20 blur-3xl"></div>
     <div class="pointer-events-none absolute -bottom-32 -left-32 h-[400px] w-[400px] rounded-full bg-mantequilla/15 blur-3xl"></div>
@@ -344,17 +418,14 @@
           <span class="h-1.5 w-1.5 rounded-full bg-mantequilla"></span>
           Repostería artesanal
         </span>
-        <h2 class="font-display mt-5 text-3xl md:text-4xl lg:text-5xl 3xl:text-6xl font-semibold tracking-tight leading-[1.1]">
-          ¿Listo para
-          <br />
-          endulzar
-          <span class="font-script text-mantequilla">tu día</span>?
+        <h2 class="font-display mt-5 text-3xl md:text-4xl lg:text-5xl font-semibold tracking-tight leading-[1.1]">
+          ¿Listo para<br />
+          endulzar <span class="font-script text-mantequilla">tu día</span>?
         </h2>
         <p class="mx-auto mt-4 max-w-xl text-sm lg:text-base text-crema/65 leading-relaxed">
           Descubre nuestras tortas, cupcakes y postres preparados especialmente para ti.
         </p>
-        <a href="{% url 'catalogo' %}"
-           class="group mt-7 inline-flex items-center gap-2 rounded-full bg-mantequilla px-6 py-3 lg:px-8 lg:py-4 text-sm lg:text-base font-bold text-chocolate shadow-glow hover:-translate-y-1 transition-all">
+        <a href="{% url 'catalogo' %}" class="group mt-8 inline-flex items-center gap-2 rounded-full bg-mantequilla px-6 py-3 lg:px-8 lg:py-4 text-sm lg:text-base font-bold text-chocolate shadow-glow hover:-translate-y-1 transition-all">
           Ver catálogo completo
           <span class="grid h-6 w-6 place-items-center rounded-full bg-chocolate text-mantequilla transition group-hover:translate-x-1">
             →
@@ -363,4 +434,27 @@
       </div>
     </div>
   </section>
+
+  {# ============================================================ #}
+  {# SCRIPT PARA EL CARRUSEL                                      #}
+  {# ============================================================ #}
+  <script>
+    function scrollCarousel(carouselId, direction) {
+      const container = document.getElementById(carouselId);
+      if (!container) return;
+      
+      const firstCard = container.querySelector('.snap-start');
+      if (!firstCard) return;
+      
+      const cardWidth = firstCard.offsetWidth;
+      const gap = 24; // gap-6
+      
+      const scrollAmount = (cardWidth + gap) * direction;
+      
+      container.scrollBy({
+        left: scrollAmount,
+        behavior: 'smooth'
+      });
+    }
+  </script>
 {% endblock %}

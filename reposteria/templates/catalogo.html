@@ -134,27 +134,50 @@
         </p>
       </div>
     </section>
+
     {# ============================================================ #}
     {# FILTROS POR CATEGORÍA                                          #}
     {# ============================================================ #}
     {% if categorias %}
       <section class="relative mx-auto w-full max-w-[1900px] px-6 lg:px-10 2xl:px-14 3xl:px-20 pb-10">
-        <div class="flex flex-wrap items-center justify-center gap-3 md:gap-4">
+        <div class="flex flex-wrap items-center justify-center gap-2 md:gap-3">
+          
           <a href="{% url 'catalogo' %}"
-             class="inline-flex items-center rounded-full border-2 px-6 py-3 text-xs lg:text-sm font-bold uppercase tracking-widest2 transition-all duration-200 ease-out shadow-sm
-                    {% if not categoria_actual %} border-chocolate bg-chocolate text-mantequilla shadow-soft {% else %} border-chocolate/20 bg-white text-chocolate hover:border-chocolate hover:bg-mantequilla/50 {% endif %}">
+             class="group inline-flex items-center gap-2 rounded-full border-2 px-5 py-2.5 lg:px-6 lg:py-3 text-[11px] lg:text-sm font-bold uppercase tracking-widest2 transition-all duration-300 ease-out
+                    {% if not categoria_actual %} 
+                      border-chocolate bg-chocolate text-mantequilla shadow-lift 
+                    {% else %} 
+                      border-chocolate/10 bg-white/80 text-chocolate/70 hover:border-rosa hover:bg-rosaClaro hover:text-chocolate hover:-translate-y-0.5 shadow-sm 
+                    {% endif %}">
+            {% if not categoria_actual %}
+              <span class="text-mantequilla text-[10px] animate-pulse">★</span>
+            {% else %}
+              <span class="text-rosa text-[10px] opacity-0 group-hover:opacity-100 transition-opacity">★</span>
+            {% endif %}
             Todos
           </a>
+          
           {% for cat in categorias %}
             <a href="?categoria={{ cat.categoria }}"
-               class="inline-flex items-center rounded-full border-2 px-6 py-3 text-xs lg:text-sm font-bold uppercase tracking-widest2 transition-all duration-200 ease-out shadow-sm
-                      {% if categoria_actual == cat.categoria %} border-chocolate bg-chocolate text-mantequilla shadow-soft {% else %} border-chocolate/20 bg-white text-chocolate hover:border-chocolate hover:bg-mantequilla/50 {% endif %}">
+               class="group inline-flex items-center gap-2 rounded-full border-2 px-5 py-2.5 lg:px-6 lg:py-3 text-[11px] lg:text-sm font-bold uppercase tracking-widest2 transition-all duration-300 ease-out
+                      {% if categoria_actual == cat.categoria %} 
+                        border-chocolate bg-chocolate text-mantequilla shadow-lift 
+                      {% else %} 
+                        border-chocolate/10 bg-white/80 text-chocolate/70 hover:border-rosa hover:bg-rosaClaro hover:text-chocolate hover:-translate-y-0.5 shadow-sm 
+                      {% endif %}">
+              {% if categoria_actual == cat.categoria %}
+                <span class="text-mantequilla text-[10px] animate-pulse">★</span>
+              {% else %}
+                <span class="text-rosa text-[10px] opacity-0 group-hover:opacity-100 transition-opacity">★</span>
+              {% endif %}
               {{ cat.get_categoria_display|default:cat.categoria }}
             </a>
           {% endfor %}
+          
         </div>
       </section>
     {% endif %}
+
     {# ============================================================ #}
     {# GRID DE PRODUCTOS                                              #}
     {# ============================================================ #}
@@ -168,9 +191,10 @@
         </p>
       </div>
       
-      <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 items-start">
+      <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4 items-start">
         {% for producto in page_obj %}
-          <article class="group flex flex-col h-full overflow-hidden rounded-[2rem] bg-white shadow-soft ring-1 ring-chocolate/5 transition-all hover:-translate-y-2 hover:shadow-lift">
+          {# 👇 SE OCULTAN LOS PRODUCTOS 5, 6, 7 Y 8 EN MÓVIL (hasta lg) 👇 #}
+          <article class="group flex flex-col h-full overflow-hidden rounded-[2rem] bg-white shadow-soft ring-1 ring-chocolate/5 transition-all hover:-translate-y-2 hover:shadow-lift {% if forloop.counter > 4 %}hidden lg:flex{% endif %}">
             
             <div class="relative h-56 md:h-64 w-full overflow-hidden bg-rosaClaro">
               {% if producto.imagen %}
@@ -206,12 +230,16 @@
                     class="rounded-full bg-chocolate px-4 py-2.5 text-xs lg:text-sm font-bold text-mantequilla shadow-soft transition hover:bg-cafe hover:-translate-y-0.5">
                       Ver detalle
                   </a>
+                  
                   {% if user.is_authenticated and user.is_staff %}
-                  <a href="{% url 'eliminar_producto' producto.id %}"
-                    onclick="return confirm('¿Seguro que desea eliminar este producto?')"
-                    class="rounded-full bg-red-500/10 text-red-600 px-4 py-2.5 text-xs lg:text-sm font-bold shadow-soft transition hover:bg-red-500 hover:text-white hover:-translate-y-0.5">
-                      Eliminar
-                  </a>
+                  <form action="{% url 'eliminar_producto' producto.id %}" method="post" class="inline-flex">
+                    {% csrf_token %}
+                    <button type="submit"
+                      onclick="return confirm('¿Seguro que desea eliminar este producto?')"
+                      class="rounded-full bg-red-500/10 text-red-600 px-4 py-2.5 text-xs lg:text-sm font-bold shadow-soft transition hover:bg-red-500 hover:text-white hover:-translate-y-0.5">
+                        Eliminar
+                    </button>
+                  </form>
                   {% endif %}
                 </div>
               </div>
@@ -233,96 +261,95 @@
         {% endfor %}
       </div>
 
-{# ============================================================ #}
-{# PAGINADO                                                       #}
-{# ============================================================ #}
-  {% if page_obj.paginator.num_pages > 1 %}
-    <nav aria-label="Paginación" class="mt-16 mb-4 flex flex-col items-center gap-4">
+      {# ============================================================ #}
+      {# PAGINADO                                                       #}
+      {# ============================================================ #}
+      {% if page_obj.paginator.num_pages > 1 %}
+        <nav aria-label="Paginación" class="mt-16 mb-4 flex flex-col items-center gap-4">
+          <div class="inline-flex items-center gap-1 rounded-full bg-crema p-1.5 shadow-soft ring-1 ring-chocolate/5 md:gap-1.5 md:p-2">
 
-      <div class="inline-flex items-center gap-1 rounded-full bg-crema p-1.5 shadow-soft ring-1 ring-chocolate/5 md:gap-1.5 md:p-2">
+            {# Anterior #}
+            {% if page_obj.has_previous %}
+              <a href="?page={{ page_obj.previous_page_number }}{% if categoria_actual %}&categoria={{ categoria_actual }}{% endif %}"
+                 aria-label="Página anterior"
+                 class="group grid h-10 w-10 place-items-center rounded-full text-chocolate transition hover:bg-mantequilla">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 transition-transform group-hover:-translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M15 19l-7-7 7-7" />
+                </svg>
+              </a>
+            {% else %}
+              <span class="grid h-10 w-10 cursor-not-allowed place-items-center rounded-full text-chocolate/25">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M15 19l-7-7 7-7" />
+                </svg>
+              </span>
+            {% endif %}
 
-        {# Anterior #}
-        {% if page_obj.has_previous %}
-          <a href="?page={{ page_obj.previous_page_number }}{% if categoria_actual %}&categoria={{ categoria_actual }}{% endif %}"
-             aria-label="Página anterior"
-             class="group grid h-10 w-10 place-items-center rounded-full text-chocolate transition hover:bg-mantequilla">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 transition-transform group-hover:-translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M15 19l-7-7 7-7" />
-            </svg>
-          </a>
-        {% else %}
-          <span class="grid h-10 w-10 cursor-not-allowed place-items-center rounded-full text-chocolate/25">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M15 19l-7-7 7-7" />
-            </svg>
-          </span>
-        {% endif %}
-
-        {# Números #}
-        {% for i in page_obj.paginator.page_range %}
-          {% if page_obj.number == i %}
-            <span aria-current="page"
-                  class="relative grid h-10 w-10 place-items-center rounded-full bg-chocolate font-display text-sm font-bold text-mantequilla shadow-soft">
-              {{ i }}
-              <span class="absolute -right-0.5 -top-0.5 text-[10px] leading-none text-mantequilla">★</span>
-            </span>
-          {% elif i == 1 or i == page_obj.paginator.num_pages or i >= page_obj.number|add:'-1' and i <= page_obj.number|add:'1' %}
-            <a href="?page={{ i }}{% if categoria_actual %}&categoria={{ categoria_actual }}{% endif %}"
-               class="grid h-10 w-10 place-items-center rounded-full font-display text-sm font-semibold text-chocolate/70 transition hover:bg-rosaClaro hover:text-chocolate">
-              {{ i }}
-            </a>
-          {% elif i == page_obj.number|add:'-2' or i == page_obj.number|add:'2' %}
-            <span class="grid h-10 w-6 place-items-center text-chocolate/30 select-none">…</span>
-          {% endif %}
-        {% endfor %}
-        {# Siguiente #}
-        {% if page_obj.has_next %}
-          <a href="?page={{ page_obj.next_page_number }}{% if categoria_actual %}&categoria={{ categoria_actual }}{% endif %}"
-             aria-label="Página siguiente"
-             class="group grid h-10 w-10 place-items-center rounded-full text-chocolate transition hover:bg-mantequilla">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 transition-transform group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M9 5l7 7-7 7" />
-            </svg>
-          </a>
-        {% else %}
-          <span class="grid h-10 w-10 cursor-not-allowed place-items-center rounded-full text-chocolate/25">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M9 5l7 7-7 7" />
-            </svg>
-          </span>
-        {% endif %}
-      </div>
-      <p class="font-script text-xl text-rosa">
-        Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}
-      </p>
-      </nav>
+            {# Números #}
+            {% for i in page_obj.paginator.page_range %}
+              {% if page_obj.number == i %}
+                <span aria-current="page"
+                      class="relative grid h-10 w-10 place-items-center rounded-full bg-chocolate font-display text-sm font-bold text-mantequilla shadow-soft">
+                  {{ i }}
+                  <span class="absolute -right-0.5 -top-0.5 text-[10px] leading-none text-mantequilla">★</span>
+                </span>
+              {% elif i == 1 or i == page_obj.paginator.num_pages or i >= page_obj.number|add:'-1' and i <= page_obj.number|add:'1' %}
+                <a href="?page={{ i }}{% if categoria_actual %}&categoria={{ categoria_actual }}{% endif %}"
+                   class="grid h-10 w-10 place-items-center rounded-full font-display text-sm font-semibold text-chocolate/70 transition hover:bg-rosaClaro hover:text-chocolate">
+                  {{ i }}
+                </a>
+              {% elif i == page_obj.number|add:'-2' or i == page_obj.number|add:'2' %}
+                <span class="grid h-10 w-6 place-items-center text-chocolate/30 select-none">…</span>
+              {% endif %}
+            {% endfor %}
+            
+            {# Siguiente #}
+            {% if page_obj.has_next %}
+              <a href="?page={{ page_obj.next_page_number }}{% if categoria_actual %}&categoria={{ categoria_actual }}{% endif %}"
+                 aria-label="Página siguiente"
+                 class="group grid h-10 w-10 place-items-center rounded-full text-chocolate transition hover:bg-mantequilla">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 transition-transform group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 5l7 7-7 7" />
+                </svg>
+              </a>
+            {% else %}
+              <span class="grid h-10 w-10 cursor-not-allowed place-items-center rounded-full text-chocolate/25">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 5l7 7-7 7" />
+                </svg>
+              </span>
+            {% endif %}
+          </div>
+          <p class="font-script text-xl text-rosa">
+            Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}
+          </p>
+        </nav>
       {% endif %}
     </section>
 
-    </section>
     {# ============================================================ #}
-    {# CTA FINAL                                                      #}
+    {# CTA FINAL (MÁS PEQUEÑO Y DIRECTO A WHATSAPP)                 #}
     {# ============================================================ #}
-    <section class="relative overflow-hidden bg-chocolate py-20 lg:py-24 text-crema mx-4 lg:mx-8 mb-8 rounded-[2rem] lg:rounded-[3rem]">
-      
+    <section class="relative overflow-hidden bg-chocolate py-10 lg:py-12 text-crema mx-4 lg:mx-8 mb-8 rounded-[2rem] lg:rounded-[3rem]">
       <!-- Destellos brillantes -->
-      <span class="absolute top-10 left-10 text-mantequilla text-3xl animate-pulse z-10">✦</span>
-      <span class="absolute bottom-10 right-10 text-rosa text-2xl animate-bounce z-10">✦</span>
-      <div class="pointer-events-none absolute -top-48 -right-48 h-[600px] w-[600px] rounded-full bg-rosa/20 blur-3xl"></div>
-      <div class="pointer-events-none absolute -bottom-48 -left-48 h-[600px] w-[600px] rounded-full bg-mantequilla/15 blur-3xl"></div>
-      <div class="relative mx-auto w-full max-w-[1500px] px-6 lg:px-10 text-center">
-        <div class="mx-auto max-w-4xl">
-          <h2 class="font-display text-4xl md:text-5xl lg:text-6xl font-semibold tracking-tight leading-[0.98]">
+      <span class="absolute top-6 left-10 text-mantequilla text-xl animate-pulse z-10">✦</span>
+      <span class="absolute bottom-6 right-10 text-rosa text-lg animate-bounce z-10">✦</span>
+      <div class="pointer-events-none absolute -top-24 -right-24 h-[300px] w-[300px] rounded-full bg-rosa/20 blur-3xl"></div>
+      <div class="pointer-events-none absolute -bottom-24 -left-24 h-[300px] w-[300px] rounded-full bg-mantequilla/15 blur-3xl"></div>
+      
+      <div class="relative mx-auto w-full max-w-[1200px] px-6 lg:px-10 text-center">
+        <div class="mx-auto max-w-2xl">
+          <h2 class="font-display text-2xl md:text-3xl lg:text-4xl font-semibold tracking-tight leading-[1.1]">
             ¿No encuentras<br/>
             lo que <span class="font-script text-mantequilla">buscas</span>?
           </h2>
-          <p class="mx-auto mt-6 max-w-2xl text-base lg:text-lg text-crema/65 leading-relaxed">
+          <p class="mx-auto mt-3 max-w-xl text-sm lg:text-base text-crema/65 leading-relaxed">
             Personalizamos tu pedido. Escríbenos y te ayudamos a crear el postre perfecto.
           </p>
-          <a href="#"
-             class="group mt-9 inline-flex items-center gap-3 rounded-full bg-mantequilla px-8 py-4 lg:px-10 lg:py-5 text-sm lg:text-base font-bold text-chocolate shadow-glow hover:-translate-y-1 transition-all">
+          <a href="https://wa.me/573208363321" target="_blank" rel="noopener noreferrer"
+             class="group mt-6 inline-flex items-center gap-2 rounded-full bg-mantequilla px-6 py-3 text-xs lg:text-sm font-bold text-chocolate shadow-glow hover:-translate-y-1 transition-all">
             Contactar por WhatsApp
-            <span class="grid h-7 w-7 place-items-center rounded-full bg-chocolate text-mantequilla transition group-hover:translate-x-1">
+            <span class="grid h-6 w-6 place-items-center rounded-full bg-chocolate text-mantequilla transition group-hover:translate-x-1">
               →
             </span>
           </a>
@@ -345,22 +372,6 @@
         overlay.classList.remove('hidden');
         document.body.classList.add('overflow-hidden');
       }
-    }
-
-    // Función para mostrar todos los productos ocultos
-    function mostrarMasProductos() {
-      // 1. Buscar todas las tarjetas ocultas
-      const productosOcultos = document.querySelectorAll('.producto-oculto');
-      
-      // 2. Mostrarlas
-      productosOcultos.forEach(producto => {
-        producto.classList.remove('hidden');
-        // Opcional: quitamos la clase para que no vuelvan a ocultarse si se filtra de nuevo
-        producto.classList.remove('producto-oculto'); 
-      });
-
-      // 3. Ocultar el botón de "Ver todos"
-      document.getElementById('contenedor-ver-mas').style.display = 'none';
     }
 
     // Script para ocultar automáticamente los mensajes de Django después de 4 segundos
